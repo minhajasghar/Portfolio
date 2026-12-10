@@ -2,85 +2,128 @@
 
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { Mail } from "lucide-react";
+import { Mail, Menu, X } from "lucide-react";
 import { Github, Linkedin, Whatsapp } from "./SocialIcons";
 
 const navItems = [
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
+  { name: "Skills", href: "#skills" },
   { name: "Experience", href: "#experience" },
   { name: "Contact", href: "#contact" },
 ];
 
+const socials = [
+  { label: "GitHub — minhajasghar", href: "https://github.com/minhajasghar", icon: <Github size={19} /> },
+  { label: "LinkedIn — minhajasghar", href: "https://linkedin.com/in/minhajasghar", icon: <Linkedin size={19} /> },
+  { label: "WhatsApp — +92 332 0271743", href: "https://wa.me/923320271743", icon: <Whatsapp size={19} /> },
+  { label: "Email — minhajasghar5@gmail.com", href: "mailto:minhajasghar5@gmail.com", icon: <Mail size={19} /> },
+];
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <nav
+      aria-label="Primary"
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
-        scrolled
-          ? "bg-black/80 backdrop-blur-md border-white/10 py-4"
-          : "bg-transparent border-transparent py-6"
+        "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300",
+        scrolled || open
+          ? "border-white/10 bg-ink/85 py-3 backdrop-blur-xl"
+          : "border-transparent bg-transparent py-5"
       )}
     >
-      <div className="container max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="text-2xl font-black tracking-tighter hover:opacity-80 transition-opacity">
-          M<span className="text-blue-500">A</span><span className="text-zinc-600">.</span>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8">
+        <a href="#top" aria-label="Minhaj Asghar — back to top" className="flex items-center gap-3">
+          <span className="font-display text-2xl font-bold tracking-tighter">
+            M<span className="text-signal">A</span>
+            <span className="text-zinc-500">.</span>
+          </span>
+          <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400 sm:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" aria-hidden="true" />
+            Systems live
+          </span>
         </a>
 
-        <div className="hidden md:flex items-center space-x-8">
-          {navItems.map((item) => (
+        <div className="hidden items-center gap-8 md:flex">
+          {navItems.map((item, i) => (
             <a
               key={item.name}
               href={item.href}
-              className="text-sm font-medium text-zinc-400 hover:text-white transition-colors"
+              className="group font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 transition-colors hover:text-white"
             >
+              <span className="mr-1.5 text-signal-bright">0{i + 1}</span>
               {item.name}
             </a>
           ))}
         </div>
 
-        <div className="flex items-center space-x-4">
-          <a
-            href="https://github.com/minhajasghar"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-400 hover:text-white transition-colors"
+        <div className="flex items-center gap-4">
+          <div className="hidden items-center gap-4 sm:flex">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                aria-label={s.label}
+                target={s.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="text-zinc-400 transition-colors hover:text-signal-bright"
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="rounded-lg border border-white/10 p-2 text-zinc-200 md:hidden"
           >
-            <Github size={20} />
-          </a>
-          <a
-            href="https://linkedin.com/in/minhajasghar"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-400 hover:text-white transition-colors"
-          >
-            <Linkedin size={20} />
-          </a>
-          <a
-            href="https://wa.me/923320271743"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-400 hover:text-white transition-colors"
-          >
-            <Whatsapp size={20} />
-          </a>
-          <a
-            href="mailto:minhajasghar5@gmail.com"
-            className="text-zinc-400 hover:text-white transition-colors"
-          >
-            <Mail size={20} />
-          </a>
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
+
+      {open && (
+        <div className="border-t border-white/5 px-5 pb-5 pt-3 md:hidden">
+          <div className="flex flex-col">
+            {navItems.map((item, i) => (
+              <a
+                key={item.name}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="border-b border-white/5 py-3.5 font-mono text-sm uppercase tracking-[0.2em] text-zinc-200"
+              >
+                <span className="mr-3 text-signal-bright">0{i + 1}</span>
+                {item.name}
+              </a>
+            ))}
+          </div>
+          <div className="mt-4 flex items-center gap-5">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                aria-label={s.label}
+                target={s.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="text-zinc-300"
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

@@ -1,14 +1,22 @@
+import { ArrowUp } from "lucide-react";
+
 export default function Footer() {
   return (
-    <footer className="py-12 border-t border-white/5 bg-black">
-      <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-        <p className="text-zinc-500 text-sm">
-          © {new Date().getFullYear()} Minhaj Asghar — AI Engineer. All rights reserved.
+    <footer className="border-t border-white/10 bg-ink pb-28 pt-10 md:pb-10">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-5 md:flex-row md:items-center md:px-8">
+        <p className="text-sm text-zinc-400">
+          © {new Date().getFullYear()} Minhaj Asghar — AI Engineer, Lahore, Pakistan.
         </p>
-        <div className="flex items-center gap-6">
-          <a href="#" className="text-zinc-500 hover:text-white text-sm transition-colors">Privacy Policy</a>
-          <a href="#" className="text-zinc-500 hover:text-white text-sm transition-colors">Terms of Service</a>
-        </div>
+        <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-500">
+          <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" aria-hidden="true" />
+          AI systems, live in production
+        </p>
+        <a
+          href="#top"
+          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-400 transition-colors hover:text-signal-bright"
+        >
+          Back to top <ArrowUp size={14} />
+        </a>
       </div>
     </footer>
   );

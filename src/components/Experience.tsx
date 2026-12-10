@@ -7,98 +7,120 @@ const experiences = [
   {
     role: "AI Engineer & Full-Stack Developer",
     company: "TNT Innovations",
-    period: "Onsite | April 2026 – Present",
+    period: "Apr 2026 — Present",
+    mode: "Onsite",
     isCurrent: true,
-    badge: "Current Role",
+    badge: "Current role",
     bullets: [
       "Designing end-to-end AI pipelines for real-time video analytics and automated monitoring.",
-      "Collaborating with the onsite engineering team to deploy CV models on edge hardware.",
-      "Optimizing model inference performance for low-latency production environments."
-    ]
+      "Deploying computer-vision models on edge hardware with the onsite engineering team.",
+      "Optimising model inference for low-latency production environments.",
+    ],
   },
   {
     role: "Machine Learning Intern",
     company: "Elevvo Pathways",
-    period: "Remote | September 2025",
+    period: "Sep 2025",
+    mode: "Remote",
     isCurrent: false,
     badge: "Internship",
     bullets: [
-      "Applying advanced ML models to large-scale real-world datasets for predictive analytics.",
-      "Utilizing Scikit-learn and Pandas for feature engineering and performance optimization.",
-      "Conducting hyperparameter tuning to achieve high-accuracy model benchmarks."
-    ]
+      "Applied machine-learning models to large-scale datasets for predictive analytics.",
+      "Used Scikit-learn and Pandas for feature engineering and performance optimisation.",
+      "Ran hyperparameter tuning to improve model benchmarks.",
+    ],
   },
   {
     role: "AI Research Intern",
     company: "Digital Empowerment Pakistan",
-    period: "Remote | July 2024",
+    period: "Jul 2024",
+    mode: "Remote",
     isCurrent: false,
     badge: "Internship",
     bullets: [
-      "Contributed to social impact initiatives by developing AI models for public welfare projects.",
-      "Analyzed demographic data using Python to extract actionable insights for local communities.",
-      "Assisted in the research and documentation of ethical AI implementation strategies."
-    ]
+      "Developed AI models for public-welfare and social-impact projects.",
+      "Analysed demographic data in Python to surface insights for local communities.",
+      "Contributed research and documentation on ethical AI implementation.",
+    ],
   },
   {
     role: "Data Science Intern",
     company: "Digicon Valley Software House",
-    period: "Onsite | April 2024",
+    period: "Apr 2024",
+    mode: "Onsite",
     isCurrent: false,
     badge: "Internship",
     bullets: [
-      "Streamlined data preprocessing workflows for large-scale enterprise datasets.",
-      "Created interactive data visualizations and dashboards using Matplotlib and Seaborn.",
-      "Performed exploratory data analysis (EDA) to identify patterns and anomalies in raw data."
-    ]
-  }
+      "Streamlined data-preprocessing workflows for enterprise datasets.",
+      "Built data visualisations and dashboards with Matplotlib and Seaborn.",
+      "Performed exploratory data analysis to identify patterns and anomalies.",
+    ],
+  },
 ];
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 bg-zinc-950">
-      <div className="container mx-auto px-6">
-        <SectionHeader 
-          title="Professional Experience" 
-          subtitle="My journey in AI engineering — from 3+ high-impact internships to engineering production AI solutions as an AI Engineer."
+    <section id="experience" className="scroll-mt-24 py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <SectionHeader
+          index="04"
+          kicker="Experience"
+          title="From internships to production"
+          subtitle="Three internships across ML, AI research, and data science — now engineering production AI at TNT Innovations."
         />
-        
-        <div className="space-y-8 max-w-4xl">
+
+        <div className="border-t border-white/10">
           {experiences.map((exp, index) => (
             <motion.div
               key={exp.company}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className={`relative pl-8 border-l transition-colors ${
-                exp.isCurrent ? 'border-blue-500' : 'border-white/10 hover:border-blue-500/50'
-              }`}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: index * 0.06, duration: 0.5 }}
+              className="group grid gap-4 border-b border-white/10 py-8 transition-colors hover:bg-white/[0.015] md:grid-cols-[220px_1fr] md:gap-10 md:px-4"
             >
-              <div className={`absolute left-[-5px] top-0 w-2 h-2 rounded-full ${
-                exp.isCurrent ? 'bg-blue-400 shadow-[0_0_12px_rgba(59,130,246,0.9)] scale-125' : 'bg-blue-500/60 shadow-[0_0_8px_rgba(59,130,246,0.4)]'
-              }`} />
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <h3 className="text-xl font-bold">{exp.role}</h3>
-                  <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${
-                    exp.isCurrent 
-                      ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30 font-semibold'
-                      : 'bg-white/5 text-zinc-400 border border-white/10'
-                  }`}>
+              <div>
+                <p className="flex items-center gap-2.5 font-mono text-sm text-signal-bright">
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      exp.isCurrent
+                        ? "bg-signal shadow-[0_0_12px_rgba(47,123,255,0.9)] animate-pulse"
+                        : "bg-zinc-600"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {exp.period}
+                </p>
+                <p className="mt-2 pl-[18px] font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-500">
+                  {exp.mode}
+                </p>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="font-display text-2xl font-semibold tracking-tight text-zinc-50">
+                    {exp.role}
+                  </h3>
+                  <span
+                    className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] ${
+                      exp.isCurrent
+                        ? "border border-signal/40 bg-signal/10 text-signal-bright"
+                        : "border border-white/10 text-zinc-400"
+                    }`}
+                  >
                     {exp.badge}
                   </span>
                 </div>
-                <span className="text-sm font-medium text-blue-500">{exp.period}</span>
+                <p className="mt-1.5 text-lg font-medium text-zinc-300">{exp.company}</p>
+                <ul className="mt-4 grid gap-x-10 gap-y-2.5 lg:grid-cols-2">
+                  {exp.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5 leading-relaxed text-zinc-400">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-signal" aria-hidden="true" />
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="text-zinc-300 font-medium mb-4">{exp.company}</p>
-              <ul className="space-y-2">
-                {exp.bullets.map((bullet, i) => (
-                  <li key={i} className="text-zinc-400 text-sm flex items-start gap-2">
-                    • {bullet}
-                  </li>
-                ))}
-              </ul>
             </motion.div>
           ))}
         </div>
