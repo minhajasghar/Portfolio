@@ -76,20 +76,20 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: index * 0.06, duration: 0.5 }}
-              className={`grid gap-6 rounded-3xl border p-8 transition-colors md:grid-cols-[220px_1fr] md:gap-12 md:p-10 ${
+              className={`grid grid-cols-1 gap-6 rounded-3xl border p-6 transition-colors sm:p-8 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12 md:p-10 ${
                 exp.isCurrent
                   ? "border-vermilion/30 bg-cream shadow-[0_18px_44px_rgba(228,87,46,0.1)]"
                   : "border-sand bg-cream/70 hover:bg-cream"
               }`}
             >
-              <div>
+              <div className="min-w-0">
                 <p className={`font-display text-lg font-semibold ${exp.isCurrent ? "text-vermilion" : "text-ink"}`}>
                   {exp.period}
                 </p>
                 <p className="mt-1.5 text-sm font-medium text-cocoa">{exp.mode}</p>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="font-display text-2xl font-semibold leading-[1.2] tracking-tight text-ink">
                     {exp.role}

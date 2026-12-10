@@ -16,7 +16,7 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeader kicker="About" title="Where models meet products" />
 
-        <div className="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2 lg:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -41,14 +41,14 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="grid grid-cols-2 gap-5"
+            className="grid min-w-0 grid-cols-2 gap-4 sm:gap-5"
           >
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-3xl border border-sand bg-cream p-7 shadow-[0_14px_36px_rgba(23,21,18,0.06)] transition-transform duration-300 hover:-translate-y-1"
+                className="min-w-0 rounded-3xl border border-sand bg-cream p-5 sm:p-7 shadow-[0_14px_36px_rgba(23,21,18,0.06)] transition-transform duration-300 hover:-translate-y-1"
               >
-                <dd className={`font-display text-5xl font-semibold leading-[1.1] ${stat.tone}`}>
+                <dd className={`font-display text-4xl font-semibold sm:text-5xl leading-[1.1] ${stat.tone}`}>
                   {stat.value}
                 </dd>
                 <dt className="mt-3 text-[15px] leading-snug text-cocoa">{stat.label}</dt>

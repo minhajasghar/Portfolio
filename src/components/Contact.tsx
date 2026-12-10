@@ -38,7 +38,7 @@ const contactLinks = [
 ];
 
 const inputClasses =
-  "w-full rounded-2xl border border-sand bg-ivory px-5 py-3.5 text-ink placeholder:text-cocoa/60 outline-none transition-colors focus:border-vermilion";
+  "w-full min-w-0 max-w-full rounded-2xl border border-sand bg-ivory px-5 py-3.5 text-ink placeholder:text-cocoa/60 outline-none transition-colors focus:border-vermilion";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -74,7 +74,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 md:py-36">
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden pb-36 pt-24 md:py-36">
       <div
         className="pointer-events-none absolute bottom-[-30%] right-[-10%] h-[480px] w-[480px] rounded-full bg-mustard/25 blur-[140px]"
         aria-hidden="true"
@@ -86,8 +86,8 @@ export default function Contact() {
           subtitle="Interested in collaborating, hiring, or just want to talk AI? My inbox is open."
         />
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="min-w-0 space-y-4">
             {contactLinks.map((link, index) => (
               <motion.a
                 key={link.label}
@@ -95,11 +95,11 @@ export default function Contact() {
                 target={link.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 aria-label={`${link.label}: ${link.value}`}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ delay: index * 0.07, duration: 0.45 }}
-                className="group flex items-center gap-5 rounded-3xl border border-sand bg-cream p-5 shadow-[0_12px_32px_rgba(23,21,18,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(23,21,18,0.09)]"
+                className="group flex w-full min-w-0 max-w-full items-center gap-4 rounded-3xl border border-sand bg-cream p-4 sm:gap-5 sm:p-5 shadow-[0_12px_32px_rgba(23,21,18,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(23,21,18,0.09)]"
               >
                 <span
                   className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${link.chip}`}
@@ -110,7 +110,7 @@ export default function Contact() {
                   <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-cocoa">
                     {link.label}
                   </span>
-                  <span className="mt-1 block truncate font-semibold text-ink">{link.value}</span>
+                  <span className="mt-1 block truncate text-[15px] font-semibold text-ink sm:text-base">{link.value}</span>
                 </span>
                 <ArrowUpRight
                   size={18}
@@ -119,11 +119,11 @@ export default function Contact() {
               </motion.a>
             ))}
 
-            <div className="flex items-center gap-5 rounded-3xl border border-sand bg-cream p-5 shadow-[0_12px_32px_rgba(23,21,18,0.05)]">
+            <div className="flex w-full min-w-0 max-w-full items-center gap-4 rounded-3xl border border-sand bg-cream p-4 sm:gap-5 sm:p-5 shadow-[0_12px_32px_rgba(23,21,18,0.05)]">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-mustard text-ink">
                 <MapPin size={20} />
               </span>
-              <span>
+              <span className="min-w-0 flex-1">
                 <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-cocoa">
                   Location
                 </span>
@@ -137,7 +137,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55 }}
-            className="h-fit rounded-[2rem] border border-sand bg-cream p-7 shadow-[0_24px_56px_rgba(23,21,18,0.1)] md:p-9"
+            className="h-fit min-w-0 rounded-[2rem] border border-sand bg-cream p-5 sm:p-7 shadow-[0_24px_56px_rgba(23,21,18,0.1)] md:p-9"
           >
             <p className="mb-7 font-display text-2xl font-semibold text-ink">Send a message</p>
             <form onSubmit={onSubmit} className="space-y-5">

@@ -33,7 +33,7 @@ const socials = [
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pb-24 pt-32 md:pb-32 md:pt-44">
+    <section id="top" className="relative overflow-hidden pb-36 pt-28 md:pb-32 md:pt-44">
       {/* soft warm glows on ivory */}
       <div
         className="pointer-events-none absolute -top-48 right-[-8%] h-[560px] w-[560px] rounded-full bg-mustard/30 blur-[150px]"
@@ -45,7 +45,7 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid items-center gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -77,10 +77,10 @@ export default function Hero() {
               <MapPin size={16} className="text-vermilion" /> Lahore, Pakistan
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-vermilion px-8 py-4 font-semibold text-white shadow-[0_16px_40px_rgba(228,87,46,0.35)] transition-all hover:-translate-y-0.5 hover:bg-vermilion-dark hover:shadow-[0_20px_48px_rgba(228,87,46,0.45)]"
+                className="group inline-flex items-center gap-2 rounded-full bg-vermilion px-6 py-3.5 sm:px-8 sm:py-4 font-semibold text-white shadow-[0_16px_40px_rgba(228,87,46,0.35)] transition-all hover:-translate-y-0.5 hover:bg-vermilion-dark hover:shadow-[0_20px_48px_rgba(228,87,46,0.45)]"
               >
                 View Projects
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -89,14 +89,14 @@ export default function Hero() {
                 href="/Minhaj_Asghar_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border-2 border-ink/80 bg-transparent px-8 py-[14px] font-semibold text-ink transition-colors hover:bg-ink hover:text-ivory"
+                className="group inline-flex items-center gap-2 rounded-full border-2 border-ink/80 bg-transparent px-6 py-3 sm:px-8 sm:py-[14px] font-semibold text-ink transition-colors hover:bg-ink hover:text-ivory"
               >
                 View CV
                 <Download size={18} />
               </a>
             </div>
 
-            <div className="mt-12 flex items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center gap-3 pr-16 sm:pr-0">
               {socials.map((s) => (
                 <a
                   key={s.label}

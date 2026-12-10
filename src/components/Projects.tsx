@@ -30,11 +30,11 @@ function StafflyticsVisual() {
   return (
     <div className="relative">
       <div
-        className="absolute -inset-4 rotate-[-1.5deg] rounded-[2.25rem] bg-pine/15"
+        className="absolute -inset-2 rotate-[-1.5deg] sm:-inset-4 rounded-[2.25rem] bg-pine/15"
         aria-hidden="true"
       />
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#0e5a56] to-[#093f3c] p-6 shadow-[0_32px_70px_rgba(14,90,86,0.35)] md:p-8">
-        <div className="grid grid-cols-3 items-end gap-4 md:gap-6">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#0e5a56] to-[#093f3c] p-5 sm:p-6 shadow-[0_32px_70px_rgba(14,90,86,0.35)] md:p-8">
+        <div className="grid grid-cols-3 items-end gap-3 sm:gap-4 md:gap-6">
           {people.map((person, i) => (
             <div key={i} className="text-center">
               <div
@@ -51,9 +51,9 @@ function StafflyticsVisual() {
 
         <div className="mt-8 grid grid-cols-3 gap-3 md:gap-4">
           {cells.map((cell) => (
-            <div key={cell.k} className="rounded-2xl bg-ivory/[0.08] px-4 py-4 text-center">
+            <div key={cell.k} className="min-w-0 rounded-2xl bg-ivory/[0.08] px-2 py-4 text-center sm:px-4">
               <cell.icon size={20} className="mx-auto text-mustard" aria-hidden="true" />
-              <p className="mt-2 text-sm font-semibold text-white">{cell.v}</p>
+              <p className="mt-2 break-words text-[13px] font-semibold text-white sm:text-sm">{cell.v}</p>
               <p className="mt-0.5 text-xs text-ivory/70">{cell.k}</p>
             </div>
           ))}
@@ -73,15 +73,15 @@ function ChatyVisual() {
   return (
     <div className="relative">
       <div
-        className="absolute -inset-4 rotate-[1.5deg] rounded-[2.25rem] bg-vermilion/15"
+        className="absolute -inset-2 rotate-[1.5deg] sm:-inset-4 rounded-[2.25rem] bg-vermilion/15"
         aria-hidden="true"
       />
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#241a14] to-[#171512] p-6 shadow-[0_32px_70px_rgba(23,21,18,0.35)] md:p-8">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#241a14] to-[#171512] p-5 sm:p-6 shadow-[0_32px_70px_rgba(23,21,18,0.35)] md:p-8">
         <div className="flex flex-wrap gap-2.5">
           {platforms.map((p) => (
             <span
               key={p.name}
-              className="inline-flex items-center gap-2 rounded-full bg-cream px-4 py-1.5 text-sm font-semibold text-ink"
+              className="inline-flex items-center gap-2 rounded-full bg-cream px-3.5 py-1.5 text-[13px] sm:px-4 sm:text-sm font-semibold text-ink"
             >
               {p.icon && <span className={p.tone}>{p.icon}</span>}
               {p.name}
@@ -115,25 +115,25 @@ function BrandfluxVisual() {
   return (
     <div className="relative">
       <div
-        className="absolute -inset-4 rotate-[-1.5deg] rounded-[2.25rem] bg-mustard/30"
+        className="absolute -inset-2 rotate-[-1.5deg] sm:-inset-4 rounded-[2.25rem] bg-mustard/30"
         aria-hidden="true"
       />
-      <div className="relative overflow-hidden rounded-[2rem] border border-sand bg-cream p-6 shadow-[0_32px_70px_rgba(23,21,18,0.16)] md:p-8">
+      <div className="relative overflow-hidden rounded-[2rem] border border-sand bg-cream p-5 sm:p-6 shadow-[0_32px_70px_rgba(23,21,18,0.16)] md:p-8">
         <p className="flex items-center justify-center gap-2 text-center text-sm font-medium text-cocoa">
           <Sparkles size={16} className="text-vermilion" aria-hidden="true" />
           Brand website in — ready-to-post content out
         </p>
 
-        <div className="mt-7 grid grid-cols-3 gap-4">
+        <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-4">
           {posts.map((post) => (
-            <div key={post.platform} className="rounded-3xl border border-sand bg-ivory p-3">
+            <div key={post.platform} className="min-w-0 rounded-3xl border border-sand bg-ivory p-2.5 sm:p-3">
               <div
                 className={`flex aspect-square items-center justify-center rounded-2xl bg-gradient-to-br ${post.tone}`}
                 aria-hidden="true"
               >
                 <ImageIcon size={30} className="text-white/90" />
               </div>
-              <p className="mt-3 text-center text-sm font-semibold text-ink">{post.platform}</p>
+              <p className="mt-3 break-words text-center text-[13px] font-semibold text-ink sm:text-sm">{post.platform}</p>
               <p className="mt-1 flex items-center justify-center gap-1 text-xs font-semibold text-pine">
                 <CheckCircle2 size={13} aria-hidden="true" /> Ready
               </p>
@@ -258,13 +258,13 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.65 }}
-              className={`grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${
+              className={`grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20 ${
                 i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
               }`}
             >
-              <div>{project.visual}</div>
+              <div className="min-w-0">{project.visual}</div>
 
-              <div>
+              <div className="min-w-0">
                 <p
                   className={`inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] ${project.accent.label}`}
                 >

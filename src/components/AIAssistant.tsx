@@ -109,10 +109,11 @@ export default function AIAssistant() {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Ask Minhaj's AI assistant"
-          className="group fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-vermilion py-3 pl-4 pr-5 text-[13px] font-semibold text-white shadow-[0_16px_40px_rgba(228,87,46,0.45)] transition-all hover:-translate-y-0.5 hover:bg-vermilion-dark active:scale-95 md:bottom-6 md:right-6 md:gap-2.5 md:py-3.5 md:pl-5 md:pr-6 md:text-sm"
+          title="Ask Minhaj's AI"
+          className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 flex h-14 w-14 items-center justify-center rounded-full bg-vermilion text-sm font-semibold text-white shadow-[0_16px_40px_rgba(228,87,46,0.45)] transition-all hover:-translate-y-0.5 hover:bg-vermilion-dark active:scale-95 sm:h-auto sm:w-auto sm:gap-2.5 sm:py-3.5 sm:pl-5 sm:pr-6 md:bottom-6 md:right-6"
         >
-          <MessageSquare size={20} />
-          Ask Minhaj&apos;s AI
+          <MessageSquare size={22} />
+          <span className="hidden sm:inline">Ask Minhaj&apos;s AI</span>
         </button>
       )}
 
@@ -124,7 +125,7 @@ export default function AIAssistant() {
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             role="dialog"
             aria-label="Chat with Minhaj's AI assistant"
-            className="fixed bottom-4 right-4 z-50 flex h-[min(560px,calc(100dvh-2rem))] w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden rounded-[1.75rem] border border-sand bg-ivory shadow-[0_32px_80px_rgba(23,21,18,0.28)] md:bottom-6 md:right-6"
+            className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 flex h-[min(560px,calc(100dvh-2rem))] w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden rounded-[1.75rem] border border-sand bg-ivory shadow-[0_32px_80px_rgba(23,21,18,0.28)] md:bottom-6 md:right-6"
           >
             <div className="flex items-center justify-between border-b border-sand bg-cream px-4 py-3.5">
               <div className="flex items-center gap-3">

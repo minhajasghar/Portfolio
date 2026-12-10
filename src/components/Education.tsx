@@ -27,11 +27,11 @@ export default function Education() {
           className="relative"
         >
           <div
-            className="absolute -inset-3 rotate-[-1deg] rounded-[2.25rem] bg-mustard/30"
+            className="absolute -inset-2 rotate-[-1deg] sm:-inset-3 rounded-[2.25rem] bg-mustard/30"
             aria-hidden="true"
           />
-          <div className="relative grid gap-12 rounded-[2rem] border border-sand bg-cream p-8 shadow-[0_24px_56px_rgba(23,21,18,0.1)] md:p-12 lg:grid-cols-2 lg:gap-16">
-            <div>
+          <div className="relative grid grid-cols-1 gap-12 rounded-[2rem] border border-sand bg-cream p-6 sm:p-8 shadow-[0_24px_56px_rgba(23,21,18,0.1)] md:p-12 lg:grid-cols-2 lg:gap-16">
+            <div className="min-w-0">
               <span className="inline-flex rounded-2xl bg-pine p-3.5 text-white shadow-[0_12px_30px_rgba(14,90,86,0.35)]">
                 <GraduationCap size={28} />
               </span>
@@ -51,7 +51,7 @@ export default function Education() {
               </p>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-cocoa">
                 Key coursework
               </p>
@@ -59,7 +59,7 @@ export default function Education() {
                 {coursework.map((course) => (
                   <li
                     key={course}
-                    className="rounded-full border border-sand bg-ivory px-4 py-2.5 text-sm font-medium text-ink/85 transition-colors hover:border-vermilion/50"
+                    className="max-w-full break-words rounded-full border border-sand bg-ivory px-4 py-2.5 text-sm font-medium text-ink/85 transition-colors hover:border-vermilion/50"
                   >
                     {course}
                   </li>

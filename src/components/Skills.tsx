@@ -60,7 +60,7 @@ export default function Skills() {
           subtitle="Every group below is tied to a system that actually shipped."
         />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill, index) => (
             <motion.div
               key={skill.category}
@@ -68,7 +68,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: (index % 3) * 0.08, duration: 0.5 }}
-              className="group rounded-3xl border border-sand bg-cream p-8 shadow-[0_14px_36px_rgba(23,21,18,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(23,21,18,0.1)]"
+              className="group min-w-0 rounded-3xl border border-sand bg-cream p-6 sm:p-8 shadow-[0_14px_36px_rgba(23,21,18,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(23,21,18,0.1)]"
             >
               <span
                 className={`inline-flex rounded-2xl p-3 transition-transform duration-300 group-hover:scale-110 ${skill.chip}`}
