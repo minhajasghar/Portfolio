@@ -7,9 +7,9 @@ const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const metadata: Metadata = {
-  title: "Minhaj Asghar — AI Engineer | Systems Live in Production",
+  title: "Minhaj Asghar — AI Engineer",
   description:
-    "Minhaj Asghar is an AI Engineer at TNT Innovations building computer-vision monitoring, multi-agent customer-service systems, and autonomous content platforms — Stafflytics AI, Chaty-Waty, and Brandflux.",
+    "Minhaj Asghar is an AI Engineer at TNT Innovations and an AI/ML Engineer & Full-Stack Developer building multi-agent AI systems, computer vision pipelines, and full-stack products — from model to deployment.",
   keywords: [
     "Minhaj Asghar",
     "AI Engineer",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Minhaj Asghar — AI Engineer",
     description:
-      "AI systems, live in production: cameras tracking staff, agents answering customers, platforms shipping content daily.",
+      "AI/ML Engineer & Full-Stack Developer building multi-agent AI systems, computer vision pipelines, and full-stack products — from model to deployment.",
     type: "website",
   },
 };

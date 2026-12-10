@@ -41,26 +41,23 @@ export default function Navbar() {
           : "border-transparent bg-transparent py-5"
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8">
-        <a href="#top" aria-label="Minhaj Asghar — back to top" className="flex items-center gap-3">
-          <span className="font-display text-2xl font-bold tracking-tighter">
-            M<span className="text-signal">A</span>
-            <span className="text-zinc-500">.</span>
-          </span>
-          <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400 sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" aria-hidden="true" />
-            Systems live
-          </span>
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 md:px-8">
+        <a
+          href="#top"
+          aria-label="Minhaj Asghar — back to top"
+          className="font-display text-2xl font-bold tracking-tight text-white"
+        >
+          M<span className="text-gradient">A</span>
+          <span className="text-zinc-500">.</span>
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
-          {navItems.map((item, i) => (
+        <div className="hidden items-center gap-9 md:flex">
+          {navItems.map((item) => (
             <a
               key={item.name}
               href={item.href}
-              className="group font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 transition-colors hover:text-white"
+              className="text-[15px] font-medium text-zinc-400 transition-colors hover:text-white"
             >
-              <span className="mr-1.5 text-signal-bright">0{i + 1}</span>
               {item.name}
             </a>
           ))}
@@ -75,7 +72,7 @@ export default function Navbar() {
                 aria-label={s.label}
                 target={s.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="text-zinc-400 transition-colors hover:text-signal-bright"
+                className="text-zinc-400 transition-colors hover:text-cyan-300"
               >
                 {s.icon}
               </a>
@@ -86,7 +83,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="rounded-lg border border-white/10 p-2 text-zinc-200 md:hidden"
+            className="rounded-full border border-white/10 p-2 text-zinc-200 md:hidden"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -96,14 +93,13 @@ export default function Navbar() {
       {open && (
         <div className="border-t border-white/5 px-5 pb-5 pt-3 md:hidden">
           <div className="flex flex-col">
-            {navItems.map((item, i) => (
+            {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-white/5 py-3.5 font-mono text-sm uppercase tracking-[0.2em] text-zinc-200"
+                className="border-b border-white/5 py-3.5 text-base font-medium text-zinc-200"
               >
-                <span className="mr-3 text-signal-bright">0{i + 1}</span>
                 {item.name}
               </a>
             ))}

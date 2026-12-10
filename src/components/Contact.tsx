@@ -7,14 +7,38 @@ import SectionHeader from "./SectionHeader";
 import { Github, Linkedin, Whatsapp } from "./SocialIcons";
 
 const contactLinks = [
-  { icon: <Mail size={20} />, label: "Email", value: "minhajasghar5@gmail.com", href: "mailto:minhajasghar5@gmail.com" },
-  { icon: <Whatsapp size={20} />, label: "WhatsApp", value: "+92 332 0271743", href: "https://wa.me/923320271743" },
-  { icon: <Github size={20} />, label: "GitHub", value: "github.com/minhajasghar", href: "https://github.com/minhajasghar" },
-  { icon: <Linkedin size={20} />, label: "LinkedIn", value: "linkedin.com/in/minhajasghar", href: "https://linkedin.com/in/minhajasghar" },
+  {
+    icon: <Mail size={20} />,
+    label: "Email",
+    value: "minhajasghar5@gmail.com",
+    href: "mailto:minhajasghar5@gmail.com",
+    chip: "from-blue-500 to-cyan-400",
+  },
+  {
+    icon: <Whatsapp size={20} />,
+    label: "WhatsApp",
+    value: "+92 332 0271743",
+    href: "https://wa.me/923320271743",
+    chip: "from-emerald-400 to-teal-400",
+  },
+  {
+    icon: <Github size={20} />,
+    label: "GitHub",
+    value: "github.com/minhajasghar",
+    href: "https://github.com/minhajasghar",
+    chip: "from-violet-500 to-fuchsia-400",
+  },
+  {
+    icon: <Linkedin size={20} />,
+    label: "LinkedIn",
+    value: "linkedin.com/in/minhajasghar",
+    href: "https://linkedin.com/in/minhajasghar",
+    chip: "from-sky-500 to-indigo-400",
+  },
 ];
 
 const inputClasses =
-  "w-full border border-white/10 bg-white/[0.03] px-4 py-3 text-zinc-50 placeholder:text-zinc-500 outline-none transition-colors focus:border-signal";
+  "w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-zinc-50 placeholder:text-zinc-500 outline-none transition-colors focus:border-violet-400/60";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -50,62 +74,61 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 md:py-32">
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 md:py-36">
       <div
-        className="pointer-events-none absolute bottom-[-30%] right-[-10%] h-[480px] w-[480px] rounded-full bg-signal/10 blur-[130px]"
+        className="pointer-events-none absolute bottom-[-30%] right-[-10%] h-[480px] w-[480px] rounded-full bg-violet-600/15 blur-[140px]"
         aria-hidden="true"
       />
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeader
-          index="06"
           kicker="Contact"
-          title="Build something that ships"
-          subtitle="Interested in collaborating, hiring, or just want to talk AI systems? My inbox is open."
+          title="Let's build something great"
+          subtitle="Interested in collaborating, hiring, or just want to talk AI? My inbox is open."
         />
 
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <div className="border-t border-white/10">
-              {contactLinks.map((link, index) => (
-                <motion.a
-                  key={link.label}
-                  href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  aria-label={`${link.label}: ${link.value}`}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ delay: index * 0.07, duration: 0.45 }}
-                  className="group flex items-center gap-4 border-b border-white/10 py-5 transition-colors hover:bg-white/[0.015] md:px-3"
+          <div className="space-y-4">
+            {contactLinks.map((link, index) => (
+              <motion.a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                aria-label={`${link.label}: ${link.value}`}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ delay: index * 0.07, duration: 0.45 }}
+                className="group flex items-center gap-5 rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.05]"
+              >
+                <span
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white ${link.chip}`}
                 >
-                  <span className="border border-signal/30 bg-signal/10 p-2.5 text-signal-bright">
-                    {link.icon}
+                  {link.icon}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                    {link.label}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-                      {link.label}
-                    </span>
-                    <span className="mt-0.5 block truncate font-medium text-zinc-100">{link.value}</span>
-                  </span>
-                  <ArrowUpRight
-                    size={18}
-                    className="shrink-0 text-zinc-600 transition-all group-hover:translate-x-0.5 group-hover:text-signal-bright"
-                  />
-                </motion.a>
-              ))}
+                  <span className="mt-1 block truncate font-medium text-zinc-100">{link.value}</span>
+                </span>
+                <ArrowUpRight
+                  size={18}
+                  className="shrink-0 text-zinc-600 transition-all group-hover:translate-x-0.5 group-hover:text-cyan-300"
+                />
+              </motion.a>
+            ))}
 
-              <div className="flex items-center gap-4 border-b border-white/10 py-5 md:px-3">
-                <span className="border border-white/10 bg-white/[0.03] p-2.5 text-zinc-400">
-                  <MapPin size={20} />
+            <div className="flex items-center gap-5 rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white">
+                <MapPin size={20} />
+              </span>
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                  Location
                 </span>
-                <span>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-                    Location
-                  </span>
-                  <span className="mt-0.5 block font-medium text-zinc-100">Lahore, Pakistan</span>
-                </span>
-              </div>
+                <span className="mt-1 block font-medium text-zinc-100">Lahore, Pakistan</span>
+              </span>
             </div>
           </div>
 
@@ -114,11 +137,9 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55 }}
-            className="bbox h-fit border border-white/10 bg-panel p-6 md:p-8"
+            className="h-fit rounded-[2rem] border border-white/10 bg-panel p-7 md:p-9"
           >
-            <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-400">
-              Send a message
-            </p>
+            <p className="mb-7 font-display text-xl font-semibold text-white">Send a message</p>
             <form onSubmit={onSubmit} className="space-y-5">
               <div>
                 <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-zinc-300">
@@ -164,14 +185,14 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex w-full items-center justify-center gap-2 bg-signal py-4 font-display font-semibold text-white shadow-[0_0_28px_rgba(47,123,255,0.3)] transition-all hover:bg-signal-bright disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500 py-4 font-display font-semibold text-white shadow-[0_16px_44px_rgba(124,92,240,0.4)] transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
                 <Send size={18} />
               </button>
 
               {status === "success" && (
-                <p role="status" className="text-center text-sm font-medium text-signal-bright">
+                <p role="status" className="text-center text-sm font-medium text-cyan-300">
                   Message sent successfully! I&apos;ll get back to you soon.
                 </p>
               )}

@@ -1,34 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, BarChart3, Check, CheckCircle2, ClipboardCheck, Image as ImageIcon, Sparkles, Users } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { Github } from "./SocialIcons";
 
-/* ---------- In-code visual panels (stylized system views, not screenshots) ---------- */
-
-function PanelShell({
-  title,
-  status,
-  children,
-}: {
-  title: string;
-  status: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="bbox border border-white/10 bg-panel shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400 md:tracking-[0.25em]">
-        <span className="truncate">{title}</span>
-        <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-signal-bright">
-          <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" aria-hidden="true" />
-          {status}
-        </span>
-      </div>
-      {children}
-    </div>
-  );
-}
+/* ---------- Clean, colourful in-code visual panels ---------- */
 
 function PersonFigure({ className }: { className: string }) {
   return (
@@ -40,153 +17,144 @@ function PersonFigure({ className }: { className: string }) {
 }
 
 function StafflyticsVisual() {
+  const people = [
+    { label: "Staff", tone: "border-cyan-400/60 bg-cyan-400/10", figure: "text-cyan-100" },
+    { label: "Customer", tone: "border-white/25 bg-white/[0.04]", figure: "text-zinc-300" },
+    { label: "Staff", tone: "border-blue-400/60 bg-blue-400/10", figure: "text-blue-100" },
+  ];
+  const cells = [
+    { icon: ClipboardCheck, k: "Attendance", v: "Automated" },
+    { icon: Users, k: "Footfall", v: "Counted live" },
+    { icon: BarChart3, k: "Analytics", v: "Per-shift" },
+  ];
   return (
-    <PanelShell title="Stafflytics · Cam 01 — Dining Hall" status="Live feed">
-      <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-b from-[#0d1526] via-[#0a101f] to-[#060a14]">
-        <div className="bg-blueprint absolute inset-0 opacity-60" aria-hidden="true" />
-        {/* floor perspective lines */}
-        <svg className="absolute inset-0 h-full w-full" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 62">
-          <path d="M0 62 L38 34 M100 62 L62 34 M20 62 L44 34 M80 62 L56 34" stroke="rgba(94,162,255,0.18)" strokeWidth="0.4" />
-          <path d="M0 46 H100 M0 54 H100" stroke="rgba(94,162,255,0.12)" strokeWidth="0.4" />
-        </svg>
-        <div
-          className="animate-scanline pointer-events-none absolute left-0 right-0 h-px bg-signal-bright/70 shadow-[0_0_16px_rgba(94,162,255,0.8)]"
-          aria-hidden="true"
-        />
+    <div className="relative">
+      <div
+        className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-blue-600/30 to-cyan-500/25 blur-2xl"
+        aria-hidden="true"
+      />
+      <div className="relative overflow-hidden rounded-[2rem] border border-cyan-400/20 bg-gradient-to-b from-[#0a1a3a] to-[#081026] p-6 shadow-[0_32px_80px_rgba(0,0,0,0.5)] md:p-8">
+        <div className="grid grid-cols-3 items-end gap-4 md:gap-6">
+          {people.map((person, i) => (
+            <div key={i} className="text-center">
+              <div
+                className={`flex items-end justify-center rounded-3xl border-2 px-2 pb-2 pt-5 ${person.tone} ${
+                  i === 1 ? "h-36 md:h-44" : "h-44 md:h-56"
+                }`}
+              >
+                <PersonFigure className={`h-[88%] ${person.figure}`} />
+              </div>
+              <p className="mt-3 text-sm font-medium text-zinc-300">{person.label}</p>
+            </div>
+          ))}
+        </div>
 
-        {/* tracked staff */}
-        <div className="animate-boxpulse absolute left-[14%] top-[26%] h-[58%] w-[17%] border-2">
-          <span className="absolute -top-6 left-[-2px] whitespace-nowrap bg-signal px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-white">
-            Staff · tracked
-          </span>
-          <PersonFigure className="absolute bottom-1 left-1/2 h-[86%] -translate-x-1/2 text-zinc-200/85" />
-        </div>
-        {/* counted customer */}
-        <div className="absolute right-[16%] top-[34%] h-[48%] w-[15%] border-2 border-dashed border-zinc-400/70">
-          <span className="absolute -top-6 right-[-2px] whitespace-nowrap bg-zinc-700 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-zinc-100">
-            Customer<span className="hidden sm:inline"> · counted</span>
-          </span>
-          <PersonFigure className="absolute bottom-1 left-1/2 h-[86%] -translate-x-1/2 text-zinc-400/80" />
-        </div>
-        {/* second staff, smaller / farther */}
-        <div className="animate-boxpulse absolute left-[46%] top-[20%] h-[38%] w-[11%] border-2" style={{ animationDelay: "0.9s" }}>
-          <span className="absolute -top-6 left-[-2px] whitespace-nowrap bg-signal px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-white">
-            Staff
-          </span>
-          <PersonFigure className="absolute bottom-1 left-1/2 h-[86%] -translate-x-1/2 text-zinc-300/75" />
+        <div className="mt-8 grid grid-cols-3 gap-3 md:gap-4">
+          {cells.map((cell) => (
+            <div key={cell.k} className="rounded-2xl bg-white/[0.05] px-4 py-4 text-center">
+              <cell.icon size={20} className="mx-auto text-cyan-300" aria-hidden="true" />
+              <p className="mt-2 text-sm font-semibold text-white">{cell.v}</p>
+              <p className="mt-0.5 text-xs text-zinc-400">{cell.k}</p>
+            </div>
+          ))}
         </div>
       </div>
-
-      <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10">
-        {[
-          { k: "Attendance", v: "Automated" },
-          { k: "Footfall", v: "Counted live" },
-          { k: "Analytics", v: "Per-shift" },
-        ].map((cell) => (
-          <div key={cell.k} className="px-4 py-3">
-            <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-500">{cell.k}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-zinc-100">
-              <CheckCircle2 size={14} className="text-signal-bright" /> {cell.v}
-            </p>
-          </div>
-        ))}
-      </div>
-    </PanelShell>
+    </div>
   );
 }
 
 function ChatyVisual() {
-  const platforms = ["WhatsApp", "Instagram", "Facebook", "Lazada"];
+  const platforms = [
+    { name: "WhatsApp", tone: "border-emerald-400/40 bg-emerald-400/10 text-emerald-200" },
+    { name: "Instagram", tone: "border-fuchsia-400/40 bg-fuchsia-400/10 text-fuchsia-200" },
+    { name: "Facebook", tone: "border-blue-400/40 bg-blue-400/10 text-blue-200" },
+    { name: "Lazada", tone: "border-violet-400/40 bg-violet-400/10 text-violet-200" },
+  ];
   return (
-    <PanelShell title="Chaty-Waty · Agent Console" status="4 channels">
-      <div className="bg-gradient-to-b from-[#0a101f] to-[#060a14] p-4 md:p-5">
-        <div className="flex flex-wrap gap-2">
+    <div className="relative">
+      <div
+        className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-violet-600/30 to-fuchsia-500/25 blur-2xl"
+        aria-hidden="true"
+      />
+      <div className="relative overflow-hidden rounded-[2rem] border border-violet-400/20 bg-gradient-to-b from-[#1c0f3d] to-[#120826] p-6 shadow-[0_32px_80px_rgba(0,0,0,0.5)] md:p-8">
+        <div className="flex flex-wrap gap-2.5">
           {platforms.map((p) => (
             <span
-              key={p}
-              className="flex items-center gap-1.5 border border-signal/30 bg-signal/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-signal-bright"
+              key={p.name}
+              className={`rounded-full border px-4 py-1.5 text-sm font-medium ${p.tone}`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-              {p}
+              {p.name}
             </span>
           ))}
         </div>
 
-        <div className="mt-5 space-y-3">
-          <div className="max-w-[78%] border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-zinc-200">
-            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-500">
-              Customer · WhatsApp
-            </p>
+        <div className="mt-8 space-y-4">
+          <div className="max-w-[80%] rounded-3xl rounded-bl-lg bg-white/[0.07] px-5 py-4 text-[15px] leading-relaxed text-zinc-100">
             Hi, where is my order? I placed it yesterday.
           </div>
-          <div className="ml-auto max-w-[82%] border border-signal/40 bg-signal/15 px-3.5 py-2.5 text-sm text-zinc-50">
-            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.25em] text-signal-bright">
-              Chaty-Waty agent
-            </p>
+          <div className="ml-auto max-w-[85%] rounded-3xl rounded-br-lg bg-gradient-to-br from-violet-600 to-fuchsia-500 px-5 py-4 text-[15px] leading-relaxed text-white shadow-[0_16px_40px_rgba(168,85,247,0.35)]">
             Let me check that for you — pulling up your order details now.
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-          <span className="border border-white/10 bg-white/[0.03] px-2.5 py-1.5">Message in</span>
-          <span className="text-signal-bright" aria-hidden="true">→</span>
-          <span className="border border-signal/40 bg-signal/10 px-2.5 py-1.5 text-signal-bright">CrewAI agents</span>
-          <span className="text-signal-bright" aria-hidden="true">→</span>
-          <span className="border border-white/10 bg-white/[0.03] px-2.5 py-1.5">Gemini reasoning</span>
-          <span className="text-signal-bright" aria-hidden="true">→</span>
-          <span className="border border-white/10 bg-white/[0.03] px-2.5 py-1.5">Order-aware reply</span>
-        </div>
+        <p className="mt-8 text-center text-sm text-zinc-400">
+          CrewAI agents · Gemini reasoning · order-aware replies
+        </p>
       </div>
-    </PanelShell>
+    </div>
   );
 }
 
 function BrandfluxVisual() {
   const posts = [
-    { platform: "Instagram", tone: "from-signal/70 to-signal/20", lines: ["w-4/5", "w-3/5"] },
-    { platform: "Facebook", tone: "from-signal-bright/60 to-signal/10", lines: ["w-3/5", "w-4/5"] },
-    { platform: "LinkedIn", tone: "from-blue-300/50 to-signal/20", lines: ["w-2/3", "w-1/2"] },
+    { platform: "Instagram", tone: "from-fuchsia-500 via-pink-500 to-orange-400" },
+    { platform: "Facebook", tone: "from-blue-500 to-cyan-400" },
+    { platform: "LinkedIn", tone: "from-sky-500 to-indigo-500" },
   ];
   return (
-    <PanelShell title="Brandflux · Content Pipeline" status="Live product">
-      <div className="bg-gradient-to-b from-[#0a101f] to-[#060a14] p-4 md:p-5">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-          <span className="border border-white/10 bg-white/[0.03] px-2.5 py-1.5">Brand website + app</span>
-          <span className="text-signal-bright" aria-hidden="true">→</span>
-          <span className="border border-signal/40 bg-signal/10 px-2.5 py-1.5 text-signal-bright">Gemini generation</span>
-          <span className="text-signal-bright" aria-hidden="true">→</span>
-          <span className="border border-white/10 bg-white/[0.03] px-2.5 py-1.5">Ready to post</span>
-        </div>
+    <div className="relative">
+      <div
+        className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-orange-500/30 to-amber-400/20 blur-2xl"
+        aria-hidden="true"
+      />
+      <div className="relative overflow-hidden rounded-[2rem] border border-orange-400/20 bg-gradient-to-b from-[#2a1503] to-[#1a0d02] p-6 shadow-[0_32px_80px_rgba(0,0,0,0.5)] md:p-8">
+        <p className="flex items-center justify-center gap-2 text-center text-sm text-zinc-300">
+          <Sparkles size={16} className="text-amber-300" aria-hidden="true" />
+          Brand website in — ready-to-post content out
+        </p>
 
-        <div className="mt-5 grid grid-cols-3 gap-3">
+        <div className="mt-7 grid grid-cols-3 gap-4">
           {posts.map((post) => (
-            <div key={post.platform} className="border border-white/10 bg-white/[0.02] p-2.5">
-              <div className={`aspect-square bg-gradient-to-br ${post.tone} relative overflow-hidden`}>
-                <span className="absolute bottom-1.5 left-1.5 h-1.5 w-1.5 rotate-45 bg-white/80" aria-hidden="true" />
+            <div key={post.platform} className="rounded-3xl bg-white/[0.05] p-3">
+              <div
+                className={`flex aspect-square items-center justify-center rounded-2xl bg-gradient-to-br ${post.tone}`}
+                aria-hidden="true"
+              >
+                <ImageIcon size={30} className="text-white/85" />
               </div>
-              <p className="mt-2.5 font-mono text-[9px] uppercase tracking-[0.2em] text-signal-bright">
-                {post.platform}
-              </p>
-              <div className="mt-2 space-y-1.5" aria-hidden="true">
-                {post.lines.map((w, i) => (
-                  <div key={i} className={`h-1.5 ${w} bg-zinc-700/80`} />
-                ))}
-              </div>
-              <p className="mt-2.5 flex items-center gap-1 text-[11px] font-medium text-zinc-300">
-                <CheckCircle2 size={12} className="text-signal-bright" /> Ready
+              <p className="mt-3 text-center text-sm font-semibold text-white">{post.platform}</p>
+              <p className="mt-1 flex items-center justify-center gap-1 text-xs font-medium text-amber-300">
+                <CheckCircle2 size={13} aria-hidden="true" /> Ready
               </p>
             </div>
           ))}
         </div>
       </div>
-    </PanelShell>
+    </div>
   );
 }
 
 /* ---------- Project data ---------- */
 
+interface Accent {
+  label: string;
+  subtitle: string;
+  check: string;
+  tag: string;
+  button: string;
+}
+
 interface Project {
-  index: string;
   label: string;
   title: string;
   subtitle: string;
@@ -197,11 +165,11 @@ interface Project {
   liveUrl?: string;
   agentRepoUrl?: string;
   visual: React.ReactNode;
+  accent: Accent;
 }
 
 const projects: Project[] = [
   {
-    index: "01",
     label: "Flagship · Final Year Project",
     title: "Stafflytics AI",
     subtitle: "Real-Time Restaurant Business Intelligence",
@@ -215,9 +183,15 @@ const projects: Project[] = [
     tags: ["YOLOv11", "InsightFace", "ByteTrack", "OpenCV", "MySQL", "Tailscale VPN", "MediaMTX", "WebRTC", "RTSP"],
     githubUrl: "https://github.com/minhajasghar/Stafflytics-AI",
     visual: <StafflyticsVisual />,
+    accent: {
+      label: "border-cyan-400/30 bg-cyan-400/10 text-cyan-200",
+      subtitle: "text-cyan-300",
+      check: "bg-cyan-400/15 text-cyan-300",
+      tag: "hover:border-cyan-400/40",
+      button: "from-blue-600 to-cyan-500 shadow-[0_14px_38px_rgba(34,211,238,0.35)]",
+    },
   },
   {
-    index: "02",
     label: "Multi-Agent System · Built at TNT",
     title: "Chaty-Waty",
     subtitle: "AI Customer Service Across 4 Platforms",
@@ -232,9 +206,15 @@ const projects: Project[] = [
     githubUrl: "https://github.com/minhajasghar/chaty-waty",
     agentRepoUrl: "https://github.com/minhajasghar/CrewAI-MySQL-Agent",
     visual: <ChatyVisual />,
+    accent: {
+      label: "border-violet-400/30 bg-violet-400/10 text-violet-200",
+      subtitle: "text-violet-300",
+      check: "bg-violet-400/15 text-violet-300",
+      tag: "hover:border-violet-400/40",
+      button: "from-violet-600 to-fuchsia-500 shadow-[0_14px_38px_rgba(168,85,247,0.35)]",
+    },
   },
   {
-    index: "03",
     label: "Live Product",
     title: "Brandflux",
     subtitle: "Autonomous Brand Content Platform",
@@ -249,25 +229,27 @@ const projects: Project[] = [
     githubUrl: "https://github.com/minhajasghar/Brandflux",
     liveUrl: "https://brandflux.tntinnov.com",
     visual: <BrandfluxVisual />,
+    accent: {
+      label: "border-amber-400/30 bg-amber-400/10 text-amber-200",
+      subtitle: "text-amber-300",
+      check: "bg-amber-400/15 text-amber-300",
+      tag: "hover:border-amber-400/40",
+      button: "from-orange-500 to-amber-400 shadow-[0_14px_38px_rgba(251,146,60,0.35)]",
+    },
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative scroll-mt-24 py-24 md:py-32">
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-signal/[0.07] blur-[130px]"
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+    <section id="projects" className="relative scroll-mt-24 py-24 md:py-36">
+      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeader
-          index="02"
           kicker="Projects"
           title="Systems, not demos"
           subtitle="Three production systems — computer vision, multi-agent automation, and a live content platform. Each one built end to end."
         />
 
-        <div className="space-y-20 md:space-y-28">
+        <div className="space-y-24 md:space-y-36">
           {projects.map((project, i) => (
             <motion.article
               key={project.title}
@@ -275,56 +257,64 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.65 }}
-              className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${
+              className={`grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${
                 i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
               }`}
             >
               <div>{project.visual}</div>
 
               <div>
-                <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-signal-bright">
-                  <span className="text-zinc-500">{project.index}</span>
+                <p
+                  className={`inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${project.accent.label}`}
+                >
                   {project.label}
                 </p>
-                <h3 className="mt-4 font-display text-4xl font-bold tracking-tight text-zinc-50 md:text-5xl">
+                <h3 className="mt-6 font-display text-4xl font-bold tracking-tight text-white md:text-5xl">
                   {project.title}
                 </h3>
-                <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+                <p className={`mt-3 text-lg font-semibold ${project.accent.subtitle}`}>
                   {project.subtitle}
                 </p>
-                <p className="mt-5 text-lg leading-relaxed text-zinc-300">{project.description}</p>
+                <p className="mt-5 text-lg leading-relaxed text-zinc-400">{project.description}</p>
 
-                <ul className="mt-6 space-y-2.5">
+                <ul className="mt-7 space-y-3.5">
                   {project.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5 text-zinc-400">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-signal" aria-hidden="true" />
+                    <li key={point} className="flex items-start gap-3 leading-relaxed text-zinc-300">
+                      <span
+                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${project.accent.check}`}
+                        aria-hidden="true"
+                      >
+                        <Check size={14} />
+                      </span>
                       {point}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-7 flex flex-wrap gap-2">
+                <div className="mt-8 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                      className={`rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[13px] text-zinc-300 transition-colors ${project.accent.tag}`}
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-9 flex flex-wrap gap-3">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 bg-signal px-5 py-3 font-display text-sm font-semibold text-white shadow-[0_0_28px_rgba(47,123,255,0.35)] transition-all hover:-translate-y-0.5 hover:bg-signal-bright"
+                      className={`group inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-6 py-3.5 font-display text-sm font-semibold text-white transition-all hover:-translate-y-0.5 ${project.accent.button}`}
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" aria-hidden="true" />
                       Live product
-                      <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight
+                        size={16}
+                        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
                     </a>
                   )}
                   <a
@@ -332,7 +322,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${project.title} on GitHub`}
-                    className="inline-flex items-center gap-2 border border-white/15 px-5 py-3 font-display text-sm font-semibold text-zinc-100 transition-colors hover:border-signal/60 hover:bg-signal/10"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 font-display text-sm font-semibold text-zinc-100 transition-colors hover:border-white/35 hover:bg-white/[0.06]"
                   >
                     <Github size={16} /> GitHub
                   </a>
@@ -342,7 +332,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Chaty-Waty AI agent sub-repository on GitHub"
-                      className="inline-flex items-center gap-2 border border-white/15 px-5 py-3 font-display text-sm font-semibold text-zinc-100 transition-colors hover:border-signal/60 hover:bg-signal/10"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 font-display text-sm font-semibold text-zinc-100 transition-colors hover:border-white/35 hover:bg-white/[0.06]"
                     >
                       <Github size={16} /> AI Agent repo
                     </a>

@@ -1,24 +1,21 @@
 interface SectionHeaderProps {
-  index: string;
   kicker: string;
   title: string;
   subtitle?: string;
 }
 
-export default function SectionHeader({ index, kicker, title, subtitle }: SectionHeaderProps) {
+export default function SectionHeader({ kicker, title, subtitle }: SectionHeaderProps) {
   return (
-    <div className="mb-12 md:mb-16">
-      <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-signal-bright">
-        <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" aria-hidden="true" />
-        <span>{index}</span>
-        <span className="text-zinc-500">/</span>
-        <span>{kicker}</span>
-        <span className="h-px flex-1 bg-gradient-to-r from-signal/40 to-transparent" aria-hidden="true" />
-      </div>
-      <h2 className="mt-5 font-display text-4xl font-bold tracking-tight text-zinc-50 md:text-5xl">
+    <div className="mb-14 md:mb-20">
+      <p className="inline-flex items-center rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-violet-300">
+        {kicker}
+      </p>
+      <h2 className="mt-6 font-display text-4xl font-bold tracking-tight text-white md:text-5xl">
         {title}
       </h2>
-      {subtitle && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">{subtitle}</p>}
+      {subtitle && (
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-400">{subtitle}</p>
+      )}
     </div>
   );
 }

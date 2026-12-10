@@ -4,15 +4,13 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space), var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --color-ink: #05070d;
-  --color-panel: #0a0e18;
-  --color-signal: #2f7bff;
-  --color-signal-bright: #5ea2ff;
+  --color-ink: #07061c;
+  --color-panel: #0d0a2a;
 }
 
 :root {
-  --foreground: #f2f5fb;
-  --background: #05070d;
+  --foreground: #f4f6ff;
+  --background: #07061c;
 }
 
 html {
@@ -28,102 +26,35 @@ body {
 }
 
 ::selection {
-  background: rgba(47, 123, 255, 0.45);
+  background: rgba(139, 92, 246, 0.55);
   color: #fff;
 }
 
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #05070d; }
-::-webkit-scrollbar-thumb { background: #1c2740; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #2f7bff; }
+::-webkit-scrollbar-track { background: #07061c; }
+::-webkit-scrollbar-thumb { background: #2a2560; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #7c5cf0; }
 
-/* faint blueprint grid */
-.bg-blueprint {
-  background-image:
-    linear-gradient(rgba(94, 162, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(94, 162, 255, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-/* computer-vision bounding-box corners */
-.bbox {
-  position: relative;
-}
-.bbox::before,
-.bbox::after {
-  content: "";
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-color: #2f7bff;
-  border-style: solid;
-  z-index: 20;
-  pointer-events: none;
-}
-.bbox::before {
-  top: -2px;
-  left: -2px;
-  border-width: 2px 0 0 2px;
-}
-.bbox::after {
-  bottom: -2px;
-  right: -2px;
-  border-width: 0 2px 2px 0;
-}
-
-.text-outline {
+/* Signature blue → violet → cyan gradient text */
+.text-gradient {
+  background: linear-gradient(92deg, #38bdf8 0%, #818cf8 38%, #c084fc 68%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(242, 245, 251, 0.5);
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* Slow, gentle gradient drift for the hero headline */
+@keyframes gradient-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-@keyframes scanline {
-  0% { top: 4%; opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { top: 94%; opacity: 0; }
-}
-.animate-scanline {
-  animation: scanline 4.5s ease-in-out infinite;
-}
-
-@keyframes boxpulse {
-  0%, 100% { border-color: rgba(47, 123, 255, 0.95); }
-  50% { border-color: rgba(94, 162, 255, 0.35); }
-}
-.animate-boxpulse {
-  animation: boxpulse 2.6s ease-in-out infinite;
-}
-
-@keyframes barfill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-.animate-barfill {
-  transform-origin: left;
-  animation: barfill 1.4s ease-out both;
-}
-
-@keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.animate-floaty {
-  animation: floaty 5s ease-in-out infinite;
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-drift 9s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-scanline,
-  .animate-boxpulse,
-  .animate-floaty {
+  .animate-gradient {
     animation: none;
   }
   html { scroll-behavior: auto; }

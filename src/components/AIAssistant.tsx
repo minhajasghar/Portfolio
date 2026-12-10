@@ -109,12 +109,9 @@ export default function AIAssistant() {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Ask Minhaj's AI assistant"
-          className="group fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-signal py-2.5 pl-3.5 pr-4 font-display text-[13px] font-semibold text-white shadow-[0_12px_36px_rgba(47,123,255,0.45)] transition-all hover:-translate-y-0.5 hover:bg-signal-bright active:scale-95 md:bottom-6 md:right-6 md:gap-2.5 md:py-3 md:pl-4 md:pr-5 md:text-sm"
+          className="group fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500 py-3 pl-4 pr-5 font-display text-[13px] font-semibold text-white shadow-[0_16px_44px_rgba(124,92,240,0.5)] transition-all hover:-translate-y-0.5 active:scale-95 md:bottom-6 md:right-6 md:gap-2.5 md:py-3.5 md:pl-5 md:pr-6 md:text-sm"
         >
-          <span className="relative">
-            <MessageSquare size={20} />
-            <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-white animate-pulse" aria-hidden="true" />
-          </span>
+          <MessageSquare size={20} />
           Ask Minhaj&apos;s AI
         </button>
       )}
@@ -127,19 +124,16 @@ export default function AIAssistant() {
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             role="dialog"
             aria-label="Chat with Minhaj's AI assistant"
-            className="fixed bottom-4 right-4 z-50 flex h-[min(560px,calc(100dvh-2rem))] w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden border border-white/15 bg-ink shadow-2xl md:bottom-6 md:right-6"
+            className="fixed bottom-4 right-4 z-50 flex h-[min(560px,calc(100dvh-2rem))] w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden rounded-[1.75rem] border border-white/15 bg-ink shadow-2xl md:bottom-6 md:right-6"
           >
             <div className="flex items-center justify-between border-b border-white/10 bg-panel px-4 py-3.5">
               <div className="flex items-center gap-3">
-                <span className="border border-signal/30 bg-signal/10 p-2 text-signal-bright">
+                <span className="rounded-2xl bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-400 p-2.5 text-white">
                   <Bot size={18} />
                 </span>
                 <div>
                   <h3 className="font-display text-sm font-semibold text-zinc-50">Minhaj&apos;s Assistant</h3>
-                  <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" aria-hidden="true" />
-                    Online
-                  </p>
+                  <p className="text-xs text-zinc-500">Ask me about Minhaj</p>
                 </div>
               </div>
               <button
@@ -161,10 +155,10 @@ export default function AIAssistant() {
                   className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[85%] px-3.5 py-2.5 text-sm leading-relaxed ${
+                    className={`max-w-[85%] rounded-3xl px-4 py-3 text-sm leading-relaxed ${
                       msg.role === "user"
-                        ? "bg-signal text-white"
-                        : "border border-white/10 bg-white/[0.04] text-zinc-200"
+                        ? "rounded-br-lg bg-gradient-to-br from-blue-600 to-violet-600 text-white"
+                        : "rounded-bl-lg border border-white/10 bg-white/[0.04] text-zinc-200"
                     }`}
                   >
                     {msg.content}
@@ -179,7 +173,7 @@ export default function AIAssistant() {
                       key={q}
                       type="button"
                       onClick={() => handleSend(q)}
-                      className="border border-signal/40 bg-signal/10 px-3 py-2 text-left text-[13px] font-medium text-signal-bright transition-colors hover:bg-signal/20 hover:text-white"
+                      className="rounded-full border border-violet-400/40 bg-violet-500/10 px-4 py-2 text-left text-[13px] font-medium text-violet-200 transition-colors hover:bg-violet-500/20 hover:text-white"
                     >
                       {q}
                     </button>
@@ -189,8 +183,8 @@ export default function AIAssistant() {
 
               {isTyping && (
                 <div className="flex justify-start">
-                  <div className="border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-                    <Loader2 size={16} className="animate-spin text-signal-bright" />
+                  <div className="rounded-3xl rounded-bl-lg border border-white/10 bg-white/[0.04] px-4 py-3">
+                    <Loader2 size={16} className="animate-spin text-cyan-300" />
                   </div>
                 </div>
               )}
@@ -214,13 +208,13 @@ export default function AIAssistant() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about projects, skills..."
-                  className="min-w-0 flex-grow border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-zinc-50 outline-none transition-colors placeholder:text-zinc-500 focus:border-signal"
+                  className="min-w-0 flex-grow rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-zinc-50 outline-none transition-colors placeholder:text-zinc-500 focus:border-violet-400/60"
                 />
                 <button
                   type="submit"
                   disabled={isTyping || !input.trim()}
                   aria-label="Send message"
-                  className="shrink-0 bg-signal p-2.5 text-white transition-colors hover:bg-signal-bright disabled:cursor-not-allowed disabled:opacity-40"
+                  className="shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-violet-600 p-3 text-white transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Send size={18} />
                 </button>

@@ -60,16 +60,15 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-24 py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+    <section id="experience" className="scroll-mt-24 py-24 md:py-36">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeader
-          index="04"
           kicker="Experience"
           title="From internships to production"
           subtitle="Three internships across ML, AI research, and data science — now engineering production AI at TNT Innovations."
         />
 
-        <div className="border-t border-white/10">
+        <div className="space-y-6">
           {experiences.map((exp, index) => (
             <motion.div
               key={exp.company}
@@ -77,45 +76,42 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: index * 0.06, duration: 0.5 }}
-              className="group grid gap-4 border-b border-white/10 py-8 transition-colors hover:bg-white/[0.015] md:grid-cols-[220px_1fr] md:gap-10 md:px-4"
+              className={`grid gap-6 rounded-3xl border p-8 transition-colors md:grid-cols-[220px_1fr] md:gap-12 md:p-10 ${
+                exp.isCurrent
+                  ? "border-violet-400/25 bg-gradient-to-br from-violet-500/[0.08] to-cyan-500/[0.05]"
+                  : "border-white/10 bg-white/[0.02] hover:bg-white/[0.04]"
+              }`}
             >
               <div>
-                <p className="flex items-center gap-2.5 font-mono text-sm text-signal-bright">
-                  <span
-                    className={`h-2 w-2 rounded-full ${
-                      exp.isCurrent
-                        ? "bg-signal shadow-[0_0_12px_rgba(47,123,255,0.9)] animate-pulse"
-                        : "bg-zinc-600"
-                    }`}
-                    aria-hidden="true"
-                  />
+                <p className={`font-display text-lg font-semibold ${exp.isCurrent ? "text-cyan-300" : "text-zinc-200"}`}>
                   {exp.period}
                 </p>
-                <p className="mt-2 pl-[18px] font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-500">
-                  {exp.mode}
-                </p>
+                <p className="mt-1.5 text-sm text-zinc-500">{exp.mode}</p>
               </div>
 
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="font-display text-2xl font-semibold tracking-tight text-zinc-50">
+                  <h3 className="font-display text-2xl font-semibold tracking-tight text-white">
                     {exp.role}
                   </h3>
                   <span
-                    className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] ${
+                    className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
                       exp.isCurrent
-                        ? "border border-signal/40 bg-signal/10 text-signal-bright"
-                        : "border border-white/10 text-zinc-400"
+                        ? "bg-gradient-to-r from-blue-600 to-violet-600 text-white"
+                        : "border border-white/15 text-zinc-400"
                     }`}
                   >
                     {exp.badge}
                   </span>
                 </div>
-                <p className="mt-1.5 text-lg font-medium text-zinc-300">{exp.company}</p>
-                <ul className="mt-4 grid gap-x-10 gap-y-2.5 lg:grid-cols-2">
+                <p className="mt-2 text-lg font-medium text-zinc-300">{exp.company}</p>
+                <ul className="mt-5 space-y-3">
                   {exp.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2.5 leading-relaxed text-zinc-400">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-signal" aria-hidden="true" />
+                    <li key={bullet} className="flex items-start gap-3 leading-relaxed text-zinc-400">
+                      <span
+                        className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-cyan-400 to-violet-400"
+                        aria-hidden="true"
+                      />
                       {bullet}
                     </li>
                   ))}

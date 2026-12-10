@@ -8,7 +8,7 @@ interface SkillGroup {
   category: string;
   icon: LucideIcon;
   items: string[];
-  evidence: string;
+  chip: string;
 }
 
 const skills: SkillGroup[] = [
@@ -16,52 +16,51 @@ const skills: SkillGroup[] = [
     category: "Machine Learning",
     icon: Brain,
     items: ["Supervised & Unsupervised Learning", "Feature Engineering", "Model Evaluation"],
-    evidence: "Shipped in Stafflytics AI analytics",
+    chip: "from-blue-500 to-cyan-400 shadow-[0_10px_28px_rgba(56,189,248,0.35)]",
   },
   {
     category: "Computer Vision",
     icon: Cpu,
     items: ["OpenCV", "YOLOv8 / YOLO11", "CNNs", "Face Recognition", "Real-time Video Processing"],
-    evidence: "Shipped in Stafflytics AI tracking",
+    chip: "from-cyan-400 to-teal-300 shadow-[0_10px_28px_rgba(45,212,191,0.35)]",
   },
   {
     category: "GenAI & Automation",
     icon: PenTool,
     items: ["CrewAI & Multi-Agent Systems", "LangChain & RAG", "AI Agents", "Gemini API", "Prompt Engineering"],
-    evidence: "Shipped in Chaty-Waty & Brandflux",
+    chip: "from-violet-500 to-fuchsia-400 shadow-[0_10px_28px_rgba(192,132,252,0.35)]",
   },
   {
     category: "Full-Stack Development",
     icon: Terminal,
     items: ["Next.js", "FastAPI", "Laravel", "Node.js / Express", "Meta & REST APIs"],
-    evidence: "Shipped in Brandflux & Chaty-Waty",
+    chip: "from-indigo-500 to-blue-400 shadow-[0_10px_28px_rgba(99,102,241,0.35)]",
   },
   {
     category: "Data & Databases",
     icon: Database,
     items: ["MySQL", "SQLite", "Prisma", "Supabase", "Pandas / NumPy"],
-    evidence: "MySQL & Supabase in production systems",
+    chip: "from-sky-500 to-violet-400 shadow-[0_10px_28px_rgba(129,140,248,0.35)]",
   },
   {
     category: "Deployment & Tools",
     icon: Layout,
     items: ["Vercel", "Railway", "Contabo VPS", "PM2 / Nginx", "GitHub"],
-    evidence: "Brandflux is live for clients",
+    chip: "from-amber-400 to-orange-500 shadow-[0_10px_28px_rgba(251,146,60,0.35)]",
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-24 border-y border-white/5 bg-panel/40 py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+    <section id="skills" className="scroll-mt-24 py-24 md:py-36">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeader
-          index="03"
           kicker="Skills"
           title="Tools, proven in production"
-          subtitle="Not a keyword list — every group below is tied to a system that actually shipped."
+          subtitle="Every group below is tied to a system that actually shipped."
         />
 
-        <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill, index) => (
             <motion.div
               key={skill.category}
@@ -69,28 +68,21 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: (index % 3) * 0.08, duration: 0.5 }}
-              className="group bg-ink p-6 transition-colors hover:bg-panel md:p-7"
+              className="group rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05]"
             >
-              <div className="flex items-start justify-between">
-                <span className="border border-signal/30 bg-signal/10 p-2.5 text-signal-bright transition-transform group-hover:scale-110">
-                  <skill.icon size={20} />
-                </span>
-                <span className="font-mono text-[11px] tracking-[0.25em] text-zinc-600">
-                  /0{index + 1}
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold text-zinc-50">{skill.category}</h3>
-              <ul className="mt-4 space-y-2.5">
+              <span
+                className={`inline-flex rounded-2xl bg-gradient-to-br p-3 text-white transition-transform duration-300 group-hover:scale-110 ${skill.chip}`}
+              >
+                <skill.icon size={22} />
+              </span>
+              <h3 className="mt-6 font-display text-xl font-semibold text-white">{skill.category}</h3>
+              <ul className="mt-5 space-y-3">
                 {skill.items.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm text-zinc-400">
-                    <span className="h-1 w-1 shrink-0 rotate-45 bg-signal" aria-hidden="true" />
+                  <li key={item} className="text-[15px] leading-relaxed text-zinc-400">
                     {item}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 border-t border-white/5 pt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-signal-bright/90">
-                {skill.evidence}
-              </p>
             </motion.div>
           ))}
         </div>
