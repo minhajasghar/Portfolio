@@ -1,30 +1,46 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
-import { Github, Linkedin, Whatsapp } from "./SocialIcons";
+import { ArrowRight, Download, MapPin } from "lucide-react";
+import { Github, Gmail, Linkedin, Whatsapp } from "./SocialIcons";
 
 const socials = [
-  { label: "GitHub — minhajasghar", href: "https://github.com/minhajasghar", icon: <Github size={20} /> },
-  { label: "LinkedIn — minhajasghar", href: "https://linkedin.com/in/minhajasghar", icon: <Linkedin size={20} /> },
-  { label: "WhatsApp — +92 332 0271743", href: "https://wa.me/923320271743", icon: <Whatsapp size={20} /> },
-  { label: "Email — minhajasghar5@gmail.com", href: "mailto:minhajasghar5@gmail.com", icon: <Mail size={20} /> },
+  {
+    label: "GitHub — minhajasghar",
+    href: "https://github.com/minhajasghar",
+    icon: <Github size={20} />,
+    hover: "hover:bg-[#171515] hover:text-white",
+  },
+  {
+    label: "LinkedIn — minhajasghar",
+    href: "https://linkedin.com/in/minhajasghar",
+    icon: <Linkedin size={20} />,
+    hover: "hover:bg-[#0a66c2] hover:text-white",
+  },
+  {
+    label: "WhatsApp — +92 332 0271743",
+    href: "https://wa.me/923320271743",
+    icon: <Whatsapp size={20} />,
+    hover: "hover:bg-[#25d366] hover:text-white",
+  },
+  {
+    label: "Email — minhajasghar5@gmail.com",
+    href: "mailto:minhajasghar5@gmail.com",
+    icon: <Gmail size={20} />,
+    hover: "hover:bg-[#ea4335] hover:text-white",
+  },
 ];
 
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pb-24 pt-32 md:pb-32 md:pt-44">
-      {/* soft colour glows */}
+      {/* soft warm glows on ivory */}
       <div
-        className="pointer-events-none absolute -top-48 right-[-8%] h-[560px] w-[560px] rounded-full bg-violet-600/25 blur-[150px]"
+        className="pointer-events-none absolute -top-48 right-[-8%] h-[560px] w-[560px] rounded-full bg-mustard/30 blur-[150px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute left-[-12%] top-1/3 h-[460px] w-[460px] rounded-full bg-blue-600/20 blur-[140px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-[-20%] right-1/4 h-[380px] w-[380px] rounded-full bg-cyan-500/15 blur-[130px]"
+        className="pointer-events-none absolute left-[-12%] top-1/3 h-[460px] w-[460px] rounded-full bg-vermilion/15 blur-[140px]"
         aria-hidden="true"
       />
 
@@ -35,32 +51,36 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <p className="inline-flex items-center rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1.5 text-sm font-medium text-violet-200">
+            <p className="inline-flex items-center rounded-full border border-vermilion/35 bg-vermilion/10 px-4 py-1.5 text-sm font-semibold text-vermilion-dark">
               AI Engineer @ TNT Innovations
             </p>
 
-            <h1 className="mt-8 font-display text-6xl font-bold leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl">
+            {/*
+              Editorial serif headline. leading-[1.12] + pb on the surname
+              line give the "g" descender full room — no clipping.
+            */}
+            <h1 className="mt-8 font-display text-6xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-7xl lg:text-8xl">
               Minhaj
-              <span className="text-gradient animate-gradient block">Asghar</span>
+              <span className="block pb-3 font-medium italic text-vermilion">Asghar</span>
             </h1>
 
-            <p className="mt-7 text-xl font-semibold text-cyan-300 md:text-2xl">
+            <p className="mt-4 text-xl font-semibold text-pine md:text-2xl">
               AI/ML Engineer &amp; Full-Stack Developer
             </p>
 
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-400 md:text-xl">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-cocoa md:text-xl">
               I build multi-agent AI systems, computer vision pipelines, and full-stack
               products — from model to deployment.
             </p>
 
-            <p className="mt-5 flex items-center gap-1.5 text-[15px] text-zinc-500">
-              <MapPin size={16} className="text-violet-400" /> Lahore, Pakistan
+            <p className="mt-5 flex items-center gap-1.5 text-[15px] font-medium text-cocoa">
+              <MapPin size={16} className="text-vermilion" /> Lahore, Pakistan
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500 px-8 py-4 font-display font-semibold text-white shadow-[0_16px_44px_rgba(124,92,240,0.45)] transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_52px_rgba(124,92,240,0.6)]"
+                className="group inline-flex items-center gap-2 rounded-full bg-vermilion px-8 py-4 font-semibold text-white shadow-[0_16px_40px_rgba(228,87,46,0.35)] transition-all hover:-translate-y-0.5 hover:bg-vermilion-dark hover:shadow-[0_20px_48px_rgba(228,87,46,0.45)]"
               >
                 View Projects
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -69,14 +89,14 @@ export default function Hero() {
                 href="/Minhaj_Asghar_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-8 py-4 font-display font-semibold text-zinc-100 transition-colors hover:border-violet-400/50 hover:bg-violet-500/10"
+                className="group inline-flex items-center gap-2 rounded-full border-2 border-ink/80 bg-transparent px-8 py-[14px] font-semibold text-ink transition-colors hover:bg-ink hover:text-ivory"
               >
                 View CV
-                <Download size={18} className="text-zinc-400 transition-colors group-hover:text-cyan-300" />
+                <Download size={18} />
               </a>
             </div>
 
-            <div className="mt-12 flex items-center gap-5">
+            <div className="mt-12 flex items-center gap-3">
               {socials.map((s) => (
                 <a
                   key={s.label}
@@ -84,7 +104,7 @@ export default function Hero() {
                   aria-label={s.label}
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="text-zinc-500 transition-colors hover:text-cyan-300"
+                  className={`flex h-11 w-11 items-center justify-center rounded-full border border-sand bg-cream text-ink shadow-[0_6px_18px_rgba(23,21,18,0.06)] transition-all hover:-translate-y-0.5 ${s.hover}`}
                 >
                   {s.icon}
                 </a>
@@ -98,20 +118,18 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="relative mx-auto w-full max-w-[400px] lg:justify-self-end"
           >
-            {/* colourful glow behind the photo */}
+            {/* warm offset frame behind the clean photo — nothing on the picture */}
             <div
-              className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-blue-600/40 via-violet-600/40 to-cyan-500/35 blur-3xl"
+              className="absolute -inset-3 rotate-2 rounded-[2.25rem] bg-mustard/50"
               aria-hidden="true"
             />
-            <div className="relative rounded-[2rem] bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-400 p-[2px] shadow-[0_32px_80px_rgba(0,0,0,0.55)]">
-              <div className="overflow-hidden rounded-[calc(2rem-2px)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/me.jpeg"
-                  alt="Minhaj Asghar"
-                  className="aspect-[4/5] w-full object-cover object-[center_18%]"
-                />
-              </div>
+            <div className="relative overflow-hidden rounded-[2rem] border-4 border-cream shadow-[0_32px_70px_rgba(23,21,18,0.22)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/me.jpeg"
+                alt="Minhaj Asghar"
+                className="aspect-[4/5] w-full object-cover object-[center_18%]"
+              />
             </div>
           </motion.div>
         </div>

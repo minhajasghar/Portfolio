@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { Mail, Menu, X } from "lucide-react";
-import { Github, Linkedin, Whatsapp } from "./SocialIcons";
+import { Menu, X } from "lucide-react";
+import { Github, Gmail, Linkedin, Whatsapp } from "./SocialIcons";
 
 const navItems = [
   { name: "About", href: "#about" },
@@ -14,10 +14,30 @@ const navItems = [
 ];
 
 const socials = [
-  { label: "GitHub — minhajasghar", href: "https://github.com/minhajasghar", icon: <Github size={19} /> },
-  { label: "LinkedIn — minhajasghar", href: "https://linkedin.com/in/minhajasghar", icon: <Linkedin size={19} /> },
-  { label: "WhatsApp — +92 332 0271743", href: "https://wa.me/923320271743", icon: <Whatsapp size={19} /> },
-  { label: "Email — minhajasghar5@gmail.com", href: "mailto:minhajasghar5@gmail.com", icon: <Mail size={19} /> },
+  {
+    label: "GitHub — minhajasghar",
+    href: "https://github.com/minhajasghar",
+    icon: <Github size={18} />,
+    hover: "hover:text-[#171515]",
+  },
+  {
+    label: "LinkedIn — minhajasghar",
+    href: "https://linkedin.com/in/minhajasghar",
+    icon: <Linkedin size={18} />,
+    hover: "hover:text-[#0a66c2]",
+  },
+  {
+    label: "WhatsApp — +92 332 0271743",
+    href: "https://wa.me/923320271743",
+    icon: <Whatsapp size={18} />,
+    hover: "hover:text-[#128c4b]",
+  },
+  {
+    label: "Email — minhajasghar5@gmail.com",
+    href: "mailto:minhajasghar5@gmail.com",
+    icon: <Gmail size={18} />,
+    hover: "hover:text-[#ea4335]",
+  },
 ];
 
 export default function Navbar() {
@@ -37,7 +57,7 @@ export default function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300",
         scrolled || open
-          ? "border-white/10 bg-ink/85 py-3 backdrop-blur-xl"
+          ? "border-sand bg-ivory/90 py-3 shadow-[0_8px_30px_rgba(23,21,18,0.06)] backdrop-blur-xl"
           : "border-transparent bg-transparent py-5"
       )}
     >
@@ -45,10 +65,10 @@ export default function Navbar() {
         <a
           href="#top"
           aria-label="Minhaj Asghar — back to top"
-          className="font-display text-2xl font-bold tracking-tight text-white"
+          className="font-display text-2xl font-semibold tracking-tight text-ink"
         >
-          M<span className="text-gradient">A</span>
-          <span className="text-zinc-500">.</span>
+          M<span className="italic text-vermilion">A</span>
+          <span className="text-mustard">.</span>
         </a>
 
         <div className="hidden items-center gap-9 md:flex">
@@ -56,7 +76,7 @@ export default function Navbar() {
             <a
               key={item.name}
               href={item.href}
-              className="text-[15px] font-medium text-zinc-400 transition-colors hover:text-white"
+              className="text-[15px] font-medium text-cocoa underline-offset-4 transition-colors hover:text-vermilion hover:underline hover:decoration-2"
             >
               {item.name}
             </a>
@@ -72,7 +92,7 @@ export default function Navbar() {
                 aria-label={s.label}
                 target={s.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="text-zinc-400 transition-colors hover:text-cyan-300"
+                className={`text-ink/70 transition-colors ${s.hover}`}
               >
                 {s.icon}
               </a>
@@ -83,7 +103,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="rounded-full border border-white/10 p-2 text-zinc-200 md:hidden"
+            className="rounded-full border border-sand bg-cream p-2 text-ink md:hidden"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -91,14 +111,14 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-white/5 px-5 pb-5 pt-3 md:hidden">
+        <div className="border-t border-sand px-5 pb-5 pt-3 md:hidden">
           <div className="flex flex-col">
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-white/5 py-3.5 text-base font-medium text-zinc-200"
+                className="border-b border-sand/70 py-3.5 text-base font-medium text-ink"
               >
                 {item.name}
               </a>
@@ -112,7 +132,7 @@ export default function Navbar() {
                 aria-label={s.label}
                 target={s.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="text-zinc-300"
+                className="text-ink/80"
               >
                 {s.icon}
               </a>

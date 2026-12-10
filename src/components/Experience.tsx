@@ -78,38 +78,38 @@ export default function Experience() {
               transition={{ delay: index * 0.06, duration: 0.5 }}
               className={`grid gap-6 rounded-3xl border p-8 transition-colors md:grid-cols-[220px_1fr] md:gap-12 md:p-10 ${
                 exp.isCurrent
-                  ? "border-violet-400/25 bg-gradient-to-br from-violet-500/[0.08] to-cyan-500/[0.05]"
-                  : "border-white/10 bg-white/[0.02] hover:bg-white/[0.04]"
+                  ? "border-vermilion/30 bg-cream shadow-[0_18px_44px_rgba(228,87,46,0.1)]"
+                  : "border-sand bg-cream/70 hover:bg-cream"
               }`}
             >
               <div>
-                <p className={`font-display text-lg font-semibold ${exp.isCurrent ? "text-cyan-300" : "text-zinc-200"}`}>
+                <p className={`font-display text-lg font-semibold ${exp.isCurrent ? "text-vermilion" : "text-ink"}`}>
                   {exp.period}
                 </p>
-                <p className="mt-1.5 text-sm text-zinc-500">{exp.mode}</p>
+                <p className="mt-1.5 text-sm font-medium text-cocoa">{exp.mode}</p>
               </div>
 
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="font-display text-2xl font-semibold tracking-tight text-white">
+                  <h3 className="font-display text-2xl font-semibold leading-[1.2] tracking-tight text-ink">
                     {exp.role}
                   </h3>
                   <span
                     className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
                       exp.isCurrent
-                        ? "bg-gradient-to-r from-blue-600 to-violet-600 text-white"
-                        : "border border-white/15 text-zinc-400"
+                        ? "bg-vermilion text-white"
+                        : "border border-sand bg-ivory text-cocoa"
                     }`}
                   >
                     {exp.badge}
                   </span>
                 </div>
-                <p className="mt-2 text-lg font-medium text-zinc-300">{exp.company}</p>
+                <p className="mt-2 text-lg font-semibold text-pine">{exp.company}</p>
                 <ul className="mt-5 space-y-3">
                   {exp.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-3 leading-relaxed text-zinc-400">
+                    <li key={bullet} className="flex items-start gap-3 leading-relaxed text-cocoa">
                       <span
-                        className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-cyan-400 to-violet-400"
+                        className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-vermilion"
                         aria-hidden="true"
                       />
                       {bullet}

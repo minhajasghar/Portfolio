@@ -2,43 +2,43 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, MapPin, Send } from "lucide-react";
+import { ArrowUpRight, MapPin, Send } from "lucide-react";
 import SectionHeader from "./SectionHeader";
-import { Github, Linkedin, Whatsapp } from "./SocialIcons";
+import { Github, Gmail, Linkedin, Whatsapp } from "./SocialIcons";
 
 const contactLinks = [
   {
-    icon: <Mail size={20} />,
+    icon: <Gmail size={20} />,
     label: "Email",
     value: "minhajasghar5@gmail.com",
     href: "mailto:minhajasghar5@gmail.com",
-    chip: "from-blue-500 to-cyan-400",
+    chip: "bg-[#ea4335] text-white",
   },
   {
     icon: <Whatsapp size={20} />,
     label: "WhatsApp",
     value: "+92 332 0271743",
     href: "https://wa.me/923320271743",
-    chip: "from-emerald-400 to-teal-400",
+    chip: "bg-[#25d366] text-white",
   },
   {
     icon: <Github size={20} />,
     label: "GitHub",
     value: "github.com/minhajasghar",
     href: "https://github.com/minhajasghar",
-    chip: "from-violet-500 to-fuchsia-400",
+    chip: "bg-[#171515] text-white",
   },
   {
     icon: <Linkedin size={20} />,
     label: "LinkedIn",
     value: "linkedin.com/in/minhajasghar",
     href: "https://linkedin.com/in/minhajasghar",
-    chip: "from-sky-500 to-indigo-400",
+    chip: "bg-[#0a66c2] text-white",
   },
 ];
 
 const inputClasses =
-  "w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-zinc-50 placeholder:text-zinc-500 outline-none transition-colors focus:border-violet-400/60";
+  "w-full rounded-2xl border border-sand bg-ivory px-5 py-3.5 text-ink placeholder:text-cocoa/60 outline-none transition-colors focus:border-vermilion";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -76,7 +76,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 md:py-36">
       <div
-        className="pointer-events-none absolute bottom-[-30%] right-[-10%] h-[480px] w-[480px] rounded-full bg-violet-600/15 blur-[140px]"
+        className="pointer-events-none absolute bottom-[-30%] right-[-10%] h-[480px] w-[480px] rounded-full bg-mustard/25 blur-[140px]"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
@@ -99,35 +99,35 @@ export default function Contact() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ delay: index * 0.07, duration: 0.45 }}
-                className="group flex items-center gap-5 rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.05]"
+                className="group flex items-center gap-5 rounded-3xl border border-sand bg-cream p-5 shadow-[0_12px_32px_rgba(23,21,18,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(23,21,18,0.09)]"
               >
                 <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white ${link.chip}`}
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${link.chip}`}
                 >
                   {link.icon}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                  <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-cocoa">
                     {link.label}
                   </span>
-                  <span className="mt-1 block truncate font-medium text-zinc-100">{link.value}</span>
+                  <span className="mt-1 block truncate font-semibold text-ink">{link.value}</span>
                 </span>
                 <ArrowUpRight
                   size={18}
-                  className="shrink-0 text-zinc-600 transition-all group-hover:translate-x-0.5 group-hover:text-cyan-300"
+                  className="shrink-0 text-cocoa/60 transition-all group-hover:translate-x-0.5 group-hover:text-vermilion"
                 />
               </motion.a>
             ))}
 
-            <div className="flex items-center gap-5 rounded-3xl border border-white/10 bg-white/[0.03] p-5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white">
+            <div className="flex items-center gap-5 rounded-3xl border border-sand bg-cream p-5 shadow-[0_12px_32px_rgba(23,21,18,0.05)]">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-mustard text-ink">
                 <MapPin size={20} />
               </span>
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-cocoa">
                   Location
                 </span>
-                <span className="mt-1 block font-medium text-zinc-100">Lahore, Pakistan</span>
+                <span className="mt-1 block font-semibold text-ink">Lahore, Pakistan</span>
               </span>
             </div>
           </div>
@@ -137,12 +137,12 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55 }}
-            className="h-fit rounded-[2rem] border border-white/10 bg-panel p-7 md:p-9"
+            className="h-fit rounded-[2rem] border border-sand bg-cream p-7 shadow-[0_24px_56px_rgba(23,21,18,0.1)] md:p-9"
           >
-            <p className="mb-7 font-display text-xl font-semibold text-white">Send a message</p>
+            <p className="mb-7 font-display text-2xl font-semibold text-ink">Send a message</p>
             <form onSubmit={onSubmit} className="space-y-5">
               <div>
-                <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-zinc-300">
+                <label htmlFor="contact-name" className="mb-2 block text-sm font-semibold text-ink">
                   Name
                 </label>
                 <input
@@ -156,7 +156,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-zinc-300">
+                <label htmlFor="contact-email" className="mb-2 block text-sm font-semibold text-ink">
                   Email
                 </label>
                 <input
@@ -170,7 +170,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-zinc-300">
+                <label htmlFor="contact-message" className="mb-2 block text-sm font-semibold text-ink">
                   Message
                 </label>
                 <textarea
@@ -185,19 +185,19 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500 py-4 font-display font-semibold text-white shadow-[0_16px_44px_rgba(124,92,240,0.4)] transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-vermilion py-4 font-semibold text-white shadow-[0_16px_40px_rgba(228,87,46,0.35)] transition-all hover:-translate-y-0.5 hover:bg-vermilion-dark disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
                 <Send size={18} />
               </button>
 
               {status === "success" && (
-                <p role="status" className="text-center text-sm font-medium text-cyan-300">
+                <p role="status" className="text-center text-sm font-semibold text-pine">
                   Message sent successfully! I&apos;ll get back to you soon.
                 </p>
               )}
               {status === "error" && (
-                <p role="alert" className="text-center text-sm font-medium text-red-400">
+                <p role="alert" className="text-center text-sm font-semibold text-[#b3261e]">
                   Something went wrong. Please try again, or email me directly.
                 </p>
               )}

@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import SectionHeader from "./SectionHeader";
 
 const stats = [
-  { value: "3", label: "Production AI systems", gradient: "from-blue-500 to-cyan-400" },
-  { value: "4", label: "Messaging platforms automated", gradient: "from-violet-500 to-fuchsia-400" },
-  { value: "3", label: "Internships completed", gradient: "from-cyan-400 to-teal-300" },
-  { value: "2027", label: "BS Artificial Intelligence", gradient: "from-amber-400 to-orange-500" },
+  { value: "3", label: "Production AI systems", tone: "text-vermilion" },
+  { value: "4", label: "Messaging platforms automated", tone: "text-pine" },
+  { value: "3", label: "Internships completed", tone: "text-[#9a6b14]" },
+  { value: "2027", label: "BS Artificial Intelligence", tone: "text-ink" },
 ];
 
 export default function About() {
@@ -23,15 +23,15 @@ export default function About() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-xl leading-relaxed text-zinc-300 md:text-2xl">
-              I&apos;m an <span className="font-semibold text-white">AI Engineer at TNT Innovations</span>,
+            <p className="text-xl leading-relaxed text-ink/85 md:text-2xl">
+              I&apos;m an <span className="font-semibold text-ink">AI Engineer at TNT Innovations</span>,
               working where models meet products: multi-agent systems, computer-vision pipelines, and the
               backend and interfaces that make them usable.
             </p>
-            <p className="mt-7 text-lg leading-relaxed text-zinc-400">
+            <p className="mt-7 text-lg leading-relaxed text-cocoa">
               I like owning a project end to end — from the first prototype to something people
               actually use. I&apos;m also a final-year{" "}
-              <span className="text-zinc-200">BS Artificial Intelligence</span> student at Superior
+              <span className="font-medium text-ink">BS Artificial Intelligence</span> student at Superior
               University, Lahore.
             </p>
           </motion.div>
@@ -46,14 +46,12 @@ export default function About() {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-transform duration-300 hover:-translate-y-1"
+                className="rounded-3xl border border-sand bg-cream p-7 shadow-[0_14px_36px_rgba(23,21,18,0.06)] transition-transform duration-300 hover:-translate-y-1"
               >
-                <dd
-                  className={`bg-gradient-to-br ${stat.gradient} bg-clip-text font-display text-5xl font-bold text-transparent`}
-                >
+                <dd className={`font-display text-5xl font-semibold leading-[1.1] ${stat.tone}`}>
                   {stat.value}
                 </dd>
-                <dt className="mt-3 text-[15px] leading-snug text-zinc-400">{stat.label}</dt>
+                <dt className="mt-3 text-[15px] leading-snug text-cocoa">{stat.label}</dt>
               </div>
             ))}
           </motion.dl>

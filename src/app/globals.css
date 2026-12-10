@@ -1,16 +1,26 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space), var(--font-inter), sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --color-ink: #07061c;
-  --color-panel: #0d0a2a;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+@theme {
+  --color-ivory: #f6f1e7;
+  --color-cream: #fffdf8;
+  --color-ink: #171512;
+  --color-vermilion: #e4572e;
+  --color-vermilion-dark: #c7431f;
+  --color-pine: #0e5a56;
+  --color-mustard: #e9b44c;
+  --color-sand: #e7dcc8;
+  --color-cocoa: #5c5347;
+  --color-panel: #fffdf8;
 }
 
 :root {
-  --foreground: #f4f6ff;
-  --background: #07061c;
+  --foreground: #171512;
+  --background: #f6f1e7;
 }
 
 html {
@@ -26,36 +36,15 @@ body {
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.55);
-  color: #fff;
+  background: rgba(228, 87, 46, 0.28);
+  color: #171512;
 }
 
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #07061c; }
-::-webkit-scrollbar-thumb { background: #2a2560; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #7c5cf0; }
-
-/* Signature blue → violet → cyan gradient text */
-.text-gradient {
-  background: linear-gradient(92deg, #38bdf8 0%, #818cf8 38%, #c084fc 68%, #22d3ee 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Slow, gentle gradient drift for the hero headline */
-@keyframes gradient-drift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-drift 9s ease-in-out infinite;
-}
+::-webkit-scrollbar-track { background: #f6f1e7; }
+::-webkit-scrollbar-thumb { background: #d8c9a8; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #e4572e; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-gradient {
-    animation: none;
-  }
   html { scroll-behavior: auto; }
 }

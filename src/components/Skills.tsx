@@ -16,37 +16,37 @@ const skills: SkillGroup[] = [
     category: "Machine Learning",
     icon: Brain,
     items: ["Supervised & Unsupervised Learning", "Feature Engineering", "Model Evaluation"],
-    chip: "from-blue-500 to-cyan-400 shadow-[0_10px_28px_rgba(56,189,248,0.35)]",
+    chip: "bg-vermilion text-white shadow-[0_10px_26px_rgba(228,87,46,0.35)]",
   },
   {
     category: "Computer Vision",
     icon: Cpu,
     items: ["OpenCV", "YOLOv8 / YOLO11", "CNNs", "Face Recognition", "Real-time Video Processing"],
-    chip: "from-cyan-400 to-teal-300 shadow-[0_10px_28px_rgba(45,212,191,0.35)]",
+    chip: "bg-pine text-white shadow-[0_10px_26px_rgba(14,90,86,0.35)]",
   },
   {
     category: "GenAI & Automation",
     icon: PenTool,
     items: ["CrewAI & Multi-Agent Systems", "LangChain & RAG", "AI Agents", "Gemini API", "Prompt Engineering"],
-    chip: "from-violet-500 to-fuchsia-400 shadow-[0_10px_28px_rgba(192,132,252,0.35)]",
+    chip: "bg-ink text-mustard shadow-[0_10px_26px_rgba(23,21,18,0.3)]",
   },
   {
     category: "Full-Stack Development",
     icon: Terminal,
     items: ["Next.js", "FastAPI", "Laravel", "Node.js / Express", "Meta & REST APIs"],
-    chip: "from-indigo-500 to-blue-400 shadow-[0_10px_28px_rgba(99,102,241,0.35)]",
+    chip: "bg-mustard text-ink shadow-[0_10px_26px_rgba(233,180,76,0.45)]",
   },
   {
     category: "Data & Databases",
     icon: Database,
     items: ["MySQL", "SQLite", "Prisma", "Supabase", "Pandas / NumPy"],
-    chip: "from-sky-500 to-violet-400 shadow-[0_10px_28px_rgba(129,140,248,0.35)]",
+    chip: "bg-pine text-white shadow-[0_10px_26px_rgba(14,90,86,0.35)]",
   },
   {
     category: "Deployment & Tools",
     icon: Layout,
     items: ["Vercel", "Railway", "Contabo VPS", "PM2 / Nginx", "GitHub"],
-    chip: "from-amber-400 to-orange-500 shadow-[0_10px_28px_rgba(251,146,60,0.35)]",
+    chip: "bg-vermilion text-white shadow-[0_10px_26px_rgba(228,87,46,0.35)]",
   },
 ];
 
@@ -68,17 +68,17 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: (index % 3) * 0.08, duration: 0.5 }}
-              className="group rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05]"
+              className="group rounded-3xl border border-sand bg-cream p-8 shadow-[0_14px_36px_rgba(23,21,18,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(23,21,18,0.1)]"
             >
               <span
-                className={`inline-flex rounded-2xl bg-gradient-to-br p-3 text-white transition-transform duration-300 group-hover:scale-110 ${skill.chip}`}
+                className={`inline-flex rounded-2xl p-3 transition-transform duration-300 group-hover:scale-110 ${skill.chip}`}
               >
                 <skill.icon size={22} />
               </span>
-              <h3 className="mt-6 font-display text-xl font-semibold text-white">{skill.category}</h3>
+              <h3 className="mt-6 font-display text-xl font-semibold text-ink">{skill.category}</h3>
               <ul className="mt-5 space-y-3">
                 {skill.items.map((item) => (
-                  <li key={item} className="text-[15px] leading-relaxed text-zinc-400">
+                  <li key={item} className="text-[15px] leading-relaxed text-cocoa">
                     {item}
                   </li>
                 ))}

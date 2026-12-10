@@ -3,9 +3,9 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, BarChart3, Check, CheckCircle2, ClipboardCheck, Image as ImageIcon, Sparkles, Users } from "lucide-react";
 import SectionHeader from "./SectionHeader";
-import { Github } from "./SocialIcons";
+import { Facebook, Github, Instagram, Whatsapp } from "./SocialIcons";
 
-/* ---------- Clean, colourful in-code visual panels ---------- */
+/* ---------- Clean in-code visual panels: dark editorial panels on ivory ---------- */
 
 function PersonFigure({ className }: { className: string }) {
   return (
@@ -18,9 +18,9 @@ function PersonFigure({ className }: { className: string }) {
 
 function StafflyticsVisual() {
   const people = [
-    { label: "Staff", tone: "border-cyan-400/60 bg-cyan-400/10", figure: "text-cyan-100" },
-    { label: "Customer", tone: "border-white/25 bg-white/[0.04]", figure: "text-zinc-300" },
-    { label: "Staff", tone: "border-blue-400/60 bg-blue-400/10", figure: "text-blue-100" },
+    { label: "Staff", tone: "border-mustard/70 bg-mustard/10", figure: "text-[#f3d9a4]" },
+    { label: "Customer", tone: "border-ivory/25 bg-ivory/[0.05]", figure: "text-ivory/80" },
+    { label: "Staff", tone: "border-[#7fd1c8]/70 bg-[#7fd1c8]/10", figure: "text-[#bfe8e2]" },
   ];
   const cells = [
     { icon: ClipboardCheck, k: "Attendance", v: "Automated" },
@@ -30,10 +30,10 @@ function StafflyticsVisual() {
   return (
     <div className="relative">
       <div
-        className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-blue-600/30 to-cyan-500/25 blur-2xl"
+        className="absolute -inset-4 rotate-[-1.5deg] rounded-[2.25rem] bg-pine/15"
         aria-hidden="true"
       />
-      <div className="relative overflow-hidden rounded-[2rem] border border-cyan-400/20 bg-gradient-to-b from-[#0a1a3a] to-[#081026] p-6 shadow-[0_32px_80px_rgba(0,0,0,0.5)] md:p-8">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#0e5a56] to-[#093f3c] p-6 shadow-[0_32px_70px_rgba(14,90,86,0.35)] md:p-8">
         <div className="grid grid-cols-3 items-end gap-4 md:gap-6">
           {people.map((person, i) => (
             <div key={i} className="text-center">
@@ -44,17 +44,17 @@ function StafflyticsVisual() {
               >
                 <PersonFigure className={`h-[88%] ${person.figure}`} />
               </div>
-              <p className="mt-3 text-sm font-medium text-zinc-300">{person.label}</p>
+              <p className="mt-3 text-sm font-medium text-ivory/90">{person.label}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-8 grid grid-cols-3 gap-3 md:gap-4">
           {cells.map((cell) => (
-            <div key={cell.k} className="rounded-2xl bg-white/[0.05] px-4 py-4 text-center">
-              <cell.icon size={20} className="mx-auto text-cyan-300" aria-hidden="true" />
+            <div key={cell.k} className="rounded-2xl bg-ivory/[0.08] px-4 py-4 text-center">
+              <cell.icon size={20} className="mx-auto text-mustard" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold text-white">{cell.v}</p>
-              <p className="mt-0.5 text-xs text-zinc-400">{cell.k}</p>
+              <p className="mt-0.5 text-xs text-ivory/70">{cell.k}</p>
             </div>
           ))}
         </div>
@@ -65,39 +65,40 @@ function StafflyticsVisual() {
 
 function ChatyVisual() {
   const platforms = [
-    { name: "WhatsApp", tone: "border-emerald-400/40 bg-emerald-400/10 text-emerald-200" },
-    { name: "Instagram", tone: "border-fuchsia-400/40 bg-fuchsia-400/10 text-fuchsia-200" },
-    { name: "Facebook", tone: "border-blue-400/40 bg-blue-400/10 text-blue-200" },
-    { name: "Lazada", tone: "border-violet-400/40 bg-violet-400/10 text-violet-200" },
+    { name: "WhatsApp", icon: <Whatsapp size={16} />, tone: "text-[#128c4b]" },
+    { name: "Instagram", icon: <Instagram size={16} />, tone: "text-[#d62976]" },
+    { name: "Facebook", icon: <Facebook size={16} />, tone: "text-[#1877f2]" },
+    { name: "Lazada", icon: null, tone: "text-[#0f146d]" },
   ];
   return (
     <div className="relative">
       <div
-        className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-violet-600/30 to-fuchsia-500/25 blur-2xl"
+        className="absolute -inset-4 rotate-[1.5deg] rounded-[2.25rem] bg-vermilion/15"
         aria-hidden="true"
       />
-      <div className="relative overflow-hidden rounded-[2rem] border border-violet-400/20 bg-gradient-to-b from-[#1c0f3d] to-[#120826] p-6 shadow-[0_32px_80px_rgba(0,0,0,0.5)] md:p-8">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#241a14] to-[#171512] p-6 shadow-[0_32px_70px_rgba(23,21,18,0.35)] md:p-8">
         <div className="flex flex-wrap gap-2.5">
           {platforms.map((p) => (
             <span
               key={p.name}
-              className={`rounded-full border px-4 py-1.5 text-sm font-medium ${p.tone}`}
+              className="inline-flex items-center gap-2 rounded-full bg-cream px-4 py-1.5 text-sm font-semibold text-ink"
             >
+              {p.icon && <span className={p.tone}>{p.icon}</span>}
               {p.name}
             </span>
           ))}
         </div>
 
         <div className="mt-8 space-y-4">
-          <div className="max-w-[80%] rounded-3xl rounded-bl-lg bg-white/[0.07] px-5 py-4 text-[15px] leading-relaxed text-zinc-100">
+          <div className="max-w-[80%] rounded-3xl rounded-bl-lg bg-ivory/[0.09] px-5 py-4 text-[15px] leading-relaxed text-ivory">
             Hi, where is my order? I placed it yesterday.
           </div>
-          <div className="ml-auto max-w-[85%] rounded-3xl rounded-br-lg bg-gradient-to-br from-violet-600 to-fuchsia-500 px-5 py-4 text-[15px] leading-relaxed text-white shadow-[0_16px_40px_rgba(168,85,247,0.35)]">
+          <div className="ml-auto max-w-[85%] rounded-3xl rounded-br-lg bg-vermilion px-5 py-4 text-[15px] leading-relaxed text-white shadow-[0_16px_40px_rgba(228,87,46,0.4)]">
             Let me check that for you — pulling up your order details now.
           </div>
         </div>
 
-        <p className="mt-8 text-center text-sm text-zinc-400">
+        <p className="mt-8 text-center text-sm text-ivory/70">
           CrewAI agents · Gemini reasoning · order-aware replies
         </p>
       </div>
@@ -107,33 +108,33 @@ function ChatyVisual() {
 
 function BrandfluxVisual() {
   const posts = [
-    { platform: "Instagram", tone: "from-fuchsia-500 via-pink-500 to-orange-400" },
-    { platform: "Facebook", tone: "from-blue-500 to-cyan-400" },
-    { platform: "LinkedIn", tone: "from-sky-500 to-indigo-500" },
+    { platform: "Instagram", tone: "from-[#d62976] to-[#fa7e1e]" },
+    { platform: "Facebook", tone: "from-[#1877f2] to-[#0e5a56]" },
+    { platform: "LinkedIn", tone: "from-[#0a66c2] to-[#171512]" },
   ];
   return (
     <div className="relative">
       <div
-        className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-orange-500/30 to-amber-400/20 blur-2xl"
+        className="absolute -inset-4 rotate-[-1.5deg] rounded-[2.25rem] bg-mustard/30"
         aria-hidden="true"
       />
-      <div className="relative overflow-hidden rounded-[2rem] border border-orange-400/20 bg-gradient-to-b from-[#2a1503] to-[#1a0d02] p-6 shadow-[0_32px_80px_rgba(0,0,0,0.5)] md:p-8">
-        <p className="flex items-center justify-center gap-2 text-center text-sm text-zinc-300">
-          <Sparkles size={16} className="text-amber-300" aria-hidden="true" />
+      <div className="relative overflow-hidden rounded-[2rem] border border-sand bg-cream p-6 shadow-[0_32px_70px_rgba(23,21,18,0.16)] md:p-8">
+        <p className="flex items-center justify-center gap-2 text-center text-sm font-medium text-cocoa">
+          <Sparkles size={16} className="text-vermilion" aria-hidden="true" />
           Brand website in — ready-to-post content out
         </p>
 
         <div className="mt-7 grid grid-cols-3 gap-4">
           {posts.map((post) => (
-            <div key={post.platform} className="rounded-3xl bg-white/[0.05] p-3">
+            <div key={post.platform} className="rounded-3xl border border-sand bg-ivory p-3">
               <div
                 className={`flex aspect-square items-center justify-center rounded-2xl bg-gradient-to-br ${post.tone}`}
                 aria-hidden="true"
               >
-                <ImageIcon size={30} className="text-white/85" />
+                <ImageIcon size={30} className="text-white/90" />
               </div>
-              <p className="mt-3 text-center text-sm font-semibold text-white">{post.platform}</p>
-              <p className="mt-1 flex items-center justify-center gap-1 text-xs font-medium text-amber-300">
+              <p className="mt-3 text-center text-sm font-semibold text-ink">{post.platform}</p>
+              <p className="mt-1 flex items-center justify-center gap-1 text-xs font-semibold text-pine">
                 <CheckCircle2 size={13} aria-hidden="true" /> Ready
               </p>
             </div>
@@ -184,11 +185,11 @@ const projects: Project[] = [
     githubUrl: "https://github.com/minhajasghar/Stafflytics-AI",
     visual: <StafflyticsVisual />,
     accent: {
-      label: "border-cyan-400/30 bg-cyan-400/10 text-cyan-200",
-      subtitle: "text-cyan-300",
-      check: "bg-cyan-400/15 text-cyan-300",
-      tag: "hover:border-cyan-400/40",
-      button: "from-blue-600 to-cyan-500 shadow-[0_14px_38px_rgba(34,211,238,0.35)]",
+      label: "border-pine/30 bg-pine/10 text-pine",
+      subtitle: "text-pine",
+      check: "bg-pine/10 text-pine",
+      tag: "hover:border-pine/50",
+      button: "bg-pine text-white shadow-[0_14px_36px_rgba(14,90,86,0.35)] hover:bg-[#0a4441]",
     },
   },
   {
@@ -207,11 +208,11 @@ const projects: Project[] = [
     agentRepoUrl: "https://github.com/minhajasghar/CrewAI-MySQL-Agent",
     visual: <ChatyVisual />,
     accent: {
-      label: "border-violet-400/30 bg-violet-400/10 text-violet-200",
-      subtitle: "text-violet-300",
-      check: "bg-violet-400/15 text-violet-300",
-      tag: "hover:border-violet-400/40",
-      button: "from-violet-600 to-fuchsia-500 shadow-[0_14px_38px_rgba(168,85,247,0.35)]",
+      label: "border-vermilion/35 bg-vermilion/10 text-vermilion-dark",
+      subtitle: "text-vermilion",
+      check: "bg-vermilion/10 text-vermilion-dark",
+      tag: "hover:border-vermilion/50",
+      button: "bg-vermilion text-white shadow-[0_14px_36px_rgba(228,87,46,0.35)] hover:bg-vermilion-dark",
     },
   },
   {
@@ -230,11 +231,11 @@ const projects: Project[] = [
     liveUrl: "https://brandflux.tntinnov.com",
     visual: <BrandfluxVisual />,
     accent: {
-      label: "border-amber-400/30 bg-amber-400/10 text-amber-200",
-      subtitle: "text-amber-300",
-      check: "bg-amber-400/15 text-amber-300",
-      tag: "hover:border-amber-400/40",
-      button: "from-orange-500 to-amber-400 shadow-[0_14px_38px_rgba(251,146,60,0.35)]",
+      label: "border-mustard/60 bg-mustard/20 text-[#7a5510]",
+      subtitle: "text-[#9a6b14]",
+      check: "bg-mustard/25 text-[#7a5510]",
+      tag: "hover:border-mustard",
+      button: "bg-mustard text-ink shadow-[0_14px_36px_rgba(233,180,76,0.45)] hover:bg-[#dcab3e]",
     },
   },
 ];
@@ -265,21 +266,21 @@ export default function Projects() {
 
               <div>
                 <p
-                  className={`inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${project.accent.label}`}
+                  className={`inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] ${project.accent.label}`}
                 >
                   {project.label}
                 </p>
-                <h3 className="mt-6 font-display text-4xl font-bold tracking-tight text-white md:text-5xl">
+                <h3 className="mt-6 font-display text-4xl font-semibold leading-[1.15] tracking-tight text-ink md:text-5xl">
                   {project.title}
                 </h3>
                 <p className={`mt-3 text-lg font-semibold ${project.accent.subtitle}`}>
                   {project.subtitle}
                 </p>
-                <p className="mt-5 text-lg leading-relaxed text-zinc-400">{project.description}</p>
+                <p className="mt-5 text-lg leading-relaxed text-cocoa">{project.description}</p>
 
                 <ul className="mt-7 space-y-3.5">
                   {project.points.map((point) => (
-                    <li key={point} className="flex items-start gap-3 leading-relaxed text-zinc-300">
+                    <li key={point} className="flex items-start gap-3 leading-relaxed text-ink/85">
                       <span
                         className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${project.accent.check}`}
                         aria-hidden="true"
@@ -295,7 +296,7 @@ export default function Projects() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className={`rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[13px] text-zinc-300 transition-colors ${project.accent.tag}`}
+                      className={`rounded-full border border-sand bg-cream px-3.5 py-1.5 text-[13px] font-medium text-cocoa transition-colors ${project.accent.tag}`}
                     >
                       {tag}
                     </span>
@@ -308,7 +309,7 @@ export default function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-6 py-3.5 font-display text-sm font-semibold text-white transition-all hover:-translate-y-0.5 ${project.accent.button}`}
+                      className={`group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 ${project.accent.button}`}
                     >
                       Live product
                       <ArrowUpRight
@@ -322,7 +323,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${project.title} on GitHub`}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 font-display text-sm font-semibold text-zinc-100 transition-colors hover:border-white/35 hover:bg-white/[0.06]"
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-ink/80 bg-transparent px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-ivory"
                   >
                     <Github size={16} /> GitHub
                   </a>
@@ -332,7 +333,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Chaty-Waty AI agent sub-repository on GitHub"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 font-display text-sm font-semibold text-zinc-100 transition-colors hover:border-white/35 hover:bg-white/[0.06]"
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-ink/80 bg-transparent px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-ivory"
                     >
                       <Github size={16} /> AI Agent repo
                     </a>

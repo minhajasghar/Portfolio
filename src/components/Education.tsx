@@ -27,39 +27,39 @@ export default function Education() {
           className="relative"
         >
           <div
-            className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-blue-600/20 via-violet-600/20 to-cyan-500/15 blur-2xl"
+            className="absolute -inset-3 rotate-[-1deg] rounded-[2.25rem] bg-mustard/30"
             aria-hidden="true"
           />
-          <div className="relative grid gap-12 rounded-[2rem] border border-white/10 bg-panel p-8 md:p-12 lg:grid-cols-2 lg:gap-16">
+          <div className="relative grid gap-12 rounded-[2rem] border border-sand bg-cream p-8 shadow-[0_24px_56px_rgba(23,21,18,0.1)] md:p-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <span className="inline-flex rounded-2xl bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-400 p-3.5 text-white shadow-[0_12px_32px_rgba(124,92,240,0.4)]">
+              <span className="inline-flex rounded-2xl bg-pine p-3.5 text-white shadow-[0_12px_30px_rgba(14,90,86,0.35)]">
                 <GraduationCap size={28} />
               </span>
-              <p className="mt-7 text-sm font-semibold uppercase tracking-[0.16em] text-cyan-300">
+              <p className="mt-7 text-sm font-semibold uppercase tracking-[0.16em] text-vermilion">
                 Final year · 2023 — 2027 (expected)
               </p>
-              <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-white">
+              <h3 className="mt-3 font-display text-3xl font-semibold leading-[1.2] tracking-tight text-ink">
                 BS Artificial Intelligence
               </h3>
-              <p className="mt-2 text-lg text-zinc-300">Superior University, Lahore</p>
+              <p className="mt-2 text-lg font-medium text-pine">Superior University, Lahore</p>
 
-              <p className="mt-6 leading-relaxed text-zinc-400">
+              <p className="mt-6 leading-relaxed text-cocoa">
                 Final-year Bachelor of Science in Artificial Intelligence, combining coursework in
                 deep learning, computer vision, and agent architectures with active industry
                 engineering as an AI Engineer at TNT Innovations. Cumulative GPA:{" "}
-                <span className="font-semibold text-zinc-100">3.39 / 4.0</span>.
+                <span className="font-semibold text-ink">3.39 / 4.0</span>.
               </p>
             </div>
 
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-cocoa">
                 Key coursework
               </p>
               <ul className="mt-5 flex flex-wrap gap-2.5">
                 {coursework.map((course) => (
                   <li
                     key={course}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-zinc-200 transition-colors hover:border-violet-400/40"
+                    className="rounded-full border border-sand bg-ivory px-4 py-2.5 text-sm font-medium text-ink/85 transition-colors hover:border-vermilion/50"
                   >
                     {course}
                   </li>

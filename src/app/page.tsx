@@ -11,7 +11,7 @@ import AIAssistant from "@/components/AIAssistant";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-ink text-zinc-50">
+    <main className="min-h-screen bg-ivory text-ink">
       <Navbar />
       <Hero />
       <About />
