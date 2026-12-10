@@ -8,7 +8,7 @@ const projects = [
     title: "Stafflytics AI",
     subtitle: "Real-Time Restaurant Business Intelligence",
     description: "AI-powered business intelligence system for restaurants using computer vision and machine learning. Features real-time staff tracking, automated attendance, and performance analytics.",
-    tags: ["YOLOv8-Pose", "Flask", "MySQL", "RTSP"],
+    tags: ["YOLOv11", "InsightFace" , "ByteTrack" , "OpenCV" , "MySQL", "Tailscale VPN" , "MediaMTX" , "WebRTC" , "RTSP"],
     flagship: true,
     githubUrl: "https://github.com/minhajasghar/Stafflytics-AI"
   },
@@ -26,7 +26,7 @@ const projects = [
     title: "Brandflux",
     subtitle: "Autonomous Content Generation Platform",
     description: "A brand content automation platform with client login. Clients submit their brand website and app, then receive ready-to-post content for Instagram, Facebook, and LinkedIn.",
-    tags: ["Next.js", "FastAPI", "Gemini AI", "Web Scraping"],
+    tags: ["Next.js", "React 18" , "TypeScript" , "Supabase" , "FastAPI", "Gemini AI", "Web Scraping"],
     flagship: true,
     githubUrl: "https://github.com/minhajasghar/Brandflux"
   }
