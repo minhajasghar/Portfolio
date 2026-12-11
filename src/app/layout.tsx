@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     "Multi-Agent Systems",
     "CrewAI",
     "YOLOv11",
+    "Brandflux",
     "Stafflytics AI",
     "Chaty-Waty",
-    "Brandflux",
     "TNT Innovations",
   ],
   icons: {

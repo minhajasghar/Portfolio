@@ -11,22 +11,22 @@ type Message = {
 
 const SUGGESTIONS = [
   "What has Minhaj built at TNT?",
-  "Tell me about Stafflytics AI",
   "What is Brandflux?",
+  "Tell me about Stafflytics AI",
   "How can I contact Minhaj?",
 ];
 
 const KNOWLEDGE_BASE = {
   about:
-    "Minhaj Asghar is an AI Engineer at TNT Innovations and a final-year BS Artificial Intelligence student at Superior University, Lahore (2023–2027, CGPA 3.39). He builds computer-vision systems, multi-agent automation, and full-stack AI products.",
+    "Minhaj Asghar is an AI Engineer at TNT Innovations and a final-year BS Artificial Intelligence student at Superior University, Lahore (2023–2027, CGPA 3.39). He has built 10+ projects across computer vision, multi-agent automation, and full-stack AI products.",
   education:
     "Minhaj is in his final year of a BS in Artificial Intelligence at Superior University, Lahore (2023–2027), with a CGPA of 3.39 / 4.0.",
   projects:
-    "His three production systems: Stafflytics AI (real-time restaurant intelligence — YOLOv11, InsightFace, ByteTrack over RTSP/WebRTC), Chaty-Waty (CrewAI multi-agent customer service across Facebook, Instagram, WhatsApp and Lazada, built at TNT Innovations), and Brandflux (autonomous brand-content platform, live at brandflux.tntinnov.com).",
+    "Minhaj has built 10+ projects. Featured first is Brandflux, a live AI social-media automation SaaS that scans a client's website into a brand kit, generates branded posts, and auto-publishes them to Instagram, Facebook, LinkedIn, X and TikTok (brandflux.tntinnov.com). Then Stafflytics AI, his flagship final-year project (real-time restaurant intelligence — YOLOv11, InsightFace, ByteTrack over RTSP/WebRTC), and Chaty-Waty (CrewAI multi-agent customer service across Facebook, Instagram, WhatsApp and Lazada, built at TNT Innovations).",
   stafflytics:
     "Stafflytics AI turns existing IP cameras into restaurant business intelligence: real-time staff tracking, automated attendance, customer footfall counting, and performance analytics. Stack: YOLOv11, InsightFace, ByteTrack, OpenCV, MySQL, Tailscale VPN, MediaMTX, WebRTC and RTSP. It is also his final-year project.",
   brandflux:
-    "Brandflux is a live autonomous content-generation platform: clients log in, submit their brand website and app, and receive ready-to-post content for Instagram, Facebook, and LinkedIn. Built with Next.js, TypeScript, Supabase, FastAPI, and Gemini AI. Live at brandflux.tntinnov.com.",
+    "Brandflux is a live AI social-media automation SaaS — it doesn't just create content, it posts it too. It scans the client's website to build a reusable brand kit (voice, colours, offerings, logo with background removed and composited onto designs), generates two branded post variants with platform-tailored captions and hashtags from a quick daily check-in, and then auto-publishes: one-click Post Now, or schedule on the content calendar and a background agent publishes to Instagram, Facebook, LinkedIn, X and TikTok. It also has team approver accounts, engagement analytics with AI recommendations, and autopilot planning on higher tiers. Built with Next.js, TypeScript, Supabase, FastAPI, and Gemini AI. Live at brandflux.tntinnov.com.",
   skills:
     "Minhaj works across computer vision (OpenCV, YOLOv8/YOLO11, face recognition, real-time video), GenAI and agents (CrewAI, LangChain & RAG, Gemini API), full-stack development (Next.js, FastAPI, Laravel, Meta & REST APIs), data (MySQL, Supabase, Pandas/NumPy), and deployment (Vercel, Railway, Contabo VPS, PM2/Nginx).",
   contact:
@@ -50,7 +50,7 @@ const getLocalResponse = (query: string): string => {
   if (q.includes("experience") || q.includes("internship") || q.includes("job") || q.includes("role"))
     return KNOWLEDGE_BASE.experience;
   if (q.includes("about") || q.includes("who is") || q.includes("title")) return KNOWLEDGE_BASE.about;
-  return "Good question! Minhaj is an AI Engineer at TNT Innovations and a final-year BS Artificial Intelligence student at Superior University, Lahore. Ask me about his projects (Stafflytics AI, Chaty-Waty, Brandflux), skills, or experience.";
+  return "Good question! Minhaj is an AI Engineer at TNT Innovations and a final-year BS Artificial Intelligence student at Superior University, Lahore. Ask me about his projects (Brandflux, Stafflytics AI, Chaty-Waty), skills, or experience.";
 };
 
 export default function AIAssistant() {

@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, BarChart3, Check, CheckCircle2, ClipboardCheck, Image as ImageIcon, Sparkles, Users } from "lucide-react";
+import { ArrowUpRight, BarChart3, CalendarClock, Check, CheckCircle2, ClipboardCheck, Image as ImageIcon, Sparkles, Users } from "lucide-react";
 import SectionHeader from "./SectionHeader";
-import { Facebook, Github, Instagram, Whatsapp } from "./SocialIcons";
+import { Facebook, Github, Instagram, Linkedin, Whatsapp } from "./SocialIcons";
 
 /* ---------- Clean in-code visual panels: dark editorial panels on ivory ---------- */
 
@@ -108,9 +108,16 @@ function ChatyVisual() {
 
 function BrandfluxVisual() {
   const posts = [
-    { platform: "Instagram", tone: "from-[#d62976] to-[#fa7e1e]" },
-    { platform: "Facebook", tone: "from-[#1877f2] to-[#0e5a56]" },
-    { platform: "LinkedIn", tone: "from-[#0a66c2] to-[#171512]" },
+    { platform: "Instagram", tone: "from-[#d62976] to-[#fa7e1e]", status: "Auto-published" },
+    { platform: "Facebook", tone: "from-[#1877f2] to-[#0e5a56]", status: "Auto-published" },
+    { platform: "LinkedIn", tone: "from-[#0a66c2] to-[#171512]", status: "Scheduled" },
+  ];
+  const platforms = [
+    { name: "Instagram", icon: <Instagram size={14} />, tone: "text-[#d62976]" },
+    { name: "Facebook", icon: <Facebook size={14} />, tone: "text-[#1877f2]" },
+    { name: "LinkedIn", icon: <Linkedin size={14} />, tone: "text-[#0a66c2]" },
+    { name: "X", icon: null, tone: "text-ink" },
+    { name: "TikTok", icon: null, tone: "text-ink" },
   ];
   return (
     <div className="relative">
@@ -121,7 +128,7 @@ function BrandfluxVisual() {
       <div className="relative overflow-hidden rounded-[2rem] border border-sand bg-cream p-5 sm:p-6 shadow-[0_32px_70px_rgba(23,21,18,0.16)] md:p-8">
         <p className="flex items-center justify-center gap-2 text-center text-sm font-medium text-cocoa">
           <Sparkles size={16} className="text-vermilion" aria-hidden="true" />
-          Brand website in — ready-to-post content out
+          Brand kit in — posts published out, by itself
         </p>
 
         <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-4">
@@ -135,10 +142,30 @@ function BrandfluxVisual() {
               </div>
               <p className="mt-3 break-words text-center text-[13px] font-semibold text-ink sm:text-sm">{post.platform}</p>
               <p className="mt-1 flex items-center justify-center gap-1 text-xs font-semibold text-pine">
-                <CheckCircle2 size={13} aria-hidden="true" /> Ready
+                {post.status === "Scheduled" ? (
+                  <CalendarClock size={13} aria-hidden="true" />
+                ) : (
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                )}{" "}
+                {post.status}
               </p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          {platforms.map((p) => (
+            <span
+              key={p.name}
+              className="inline-flex items-center gap-1.5 rounded-full border border-sand bg-ivory px-3 py-1 text-xs font-semibold text-ink"
+            >
+              {p.icon && <span className={p.tone}>{p.icon}</span>}
+              {p.name}
+            </span>
+          ))}
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-ivory">
+            <CalendarClock size={13} aria-hidden="true" /> Calendar auto-publishes
+          </span>
         </div>
       </div>
     </div>
@@ -170,6 +197,30 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    label: "Live Product · Auto-Publishing SaaS",
+    title: "Brandflux",
+    subtitle: "AI Social-Media Automation, End to End",
+    description:
+      "A live SaaS that runs a brand's social media for it: it scans the client's website into a reusable brand kit, generates branded posts from a quick daily check-in, and publishes them itself — on schedule — across Instagram, Facebook, LinkedIn, X, and TikTok.",
+    points: [
+      "Website scan builds the brand kit — voice, colours and offerings, with the logo's background removed and composited onto every design",
+      "A daily check-in generates two branded variants with platform-tailored captions and hashtags",
+      "Post Now, or schedule on the content calendar — a background agent auto-publishes to all 5 platforms",
+      "Team approver accounts and engagement analytics with AI recommendations; autopilot planning on higher tiers",
+    ],
+    tags: ["Next.js", "React 18", "TypeScript", "Supabase", "FastAPI", "Gemini AI", "Web Scraping"],
+    githubUrl: "https://github.com/minhajasghar/Brandflux",
+    liveUrl: "https://brandflux.tntinnov.com",
+    visual: <BrandfluxVisual />,
+    accent: {
+      label: "border-mustard/60 bg-mustard/20 text-[#7a5510]",
+      subtitle: "text-[#9a6b14]",
+      check: "bg-mustard/25 text-[#7a5510]",
+      tag: "hover:border-mustard",
+      button: "bg-mustard text-ink shadow-[0_14px_36px_rgba(233,180,76,0.45)] hover:bg-[#dcab3e]",
+    },
+  },
   {
     label: "Flagship · Final Year Project",
     title: "Stafflytics AI",
@@ -215,29 +266,6 @@ const projects: Project[] = [
       button: "bg-vermilion text-white shadow-[0_14px_36px_rgba(228,87,46,0.35)] hover:bg-vermilion-dark",
     },
   },
-  {
-    label: "Live Product",
-    title: "Brandflux",
-    subtitle: "Autonomous Brand Content Platform",
-    description:
-      "Clients log in, submit their brand website and app, and receive ready-to-post content for Instagram, Facebook, and LinkedIn — generated autonomously, no manual design queue.",
-    points: [
-      "Client login with brand website and app onboarding",
-      "Autonomous content generation for Instagram, Facebook, and LinkedIn",
-      "Live in production — open it and see the product itself",
-    ],
-    tags: ["Next.js", "React 18", "TypeScript", "Supabase", "FastAPI", "Gemini AI", "Web Scraping"],
-    githubUrl: "https://github.com/minhajasghar/Brandflux",
-    liveUrl: "https://brandflux.tntinnov.com",
-    visual: <BrandfluxVisual />,
-    accent: {
-      label: "border-mustard/60 bg-mustard/20 text-[#7a5510]",
-      subtitle: "text-[#9a6b14]",
-      check: "bg-mustard/25 text-[#7a5510]",
-      tag: "hover:border-mustard",
-      button: "bg-mustard text-ink shadow-[0_14px_36px_rgba(233,180,76,0.45)] hover:bg-[#dcab3e]",
-    },
-  },
 ];
 
 export default function Projects() {
@@ -247,7 +275,7 @@ export default function Projects() {
         <SectionHeader
           kicker="Projects"
           title="Systems, not demos"
-          subtitle="Three production systems — computer vision, multi-agent automation, and a live content platform. Each one built end to end."
+          subtitle="A live auto-publishing SaaS, a computer-vision flagship, and a multi-agent support system — each one built end to end."
         />
 
         <div className="space-y-24 md:space-y-36">

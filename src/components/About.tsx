@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import SectionHeader from "./SectionHeader";
 
 const stats = [
-  { value: "3", label: "Production AI systems", tone: "text-vermilion" },
+  { value: "10+", label: "Projects built", tone: "text-vermilion" },
   { value: "4", label: "Messaging platforms automated", tone: "text-pine" },
   { value: "3", label: "Internships completed", tone: "text-[#9a6b14]" },
   { value: "2027", label: "BS Artificial Intelligence", tone: "text-ink" },
