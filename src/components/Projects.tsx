@@ -118,6 +118,7 @@ function BrandfluxVisual() {
     { name: "LinkedIn", icon: <Linkedin size={14} />, tone: "text-[#0a66c2]" },
     { name: "X", icon: null, tone: "text-ink" },
     { name: "TikTok", icon: null, tone: "text-ink" },
+    { name: "YouTube Shorts", icon: null, tone: "text-[#c4302b]" },
   ];
   return (
     <div className="relative">
@@ -202,11 +203,11 @@ const projects: Project[] = [
     title: "Brandflux",
     subtitle: "AI Social-Media Automation, End to End",
     description:
-      "A live SaaS that runs a brand's social media for it: it scans the client's website into a reusable brand kit, generates branded posts from a quick daily check-in, and publishes them itself — on schedule — across Instagram, Facebook, LinkedIn, X, and TikTok.",
+      "A live SaaS that runs a brand's social media for it: it scans the client's website into a reusable brand kit, generates branded posts from a quick daily check-in, and publishes them itself — on schedule — across Instagram, Facebook, LinkedIn, X, TikTok, and YouTube Shorts.",
     points: [
       "Website scan builds the brand kit — voice, colours and offerings, with the logo's background removed and composited onto every design",
       "A daily check-in generates two branded variants with platform-tailored captions and hashtags",
-      "Post Now, or schedule on the content calendar — a background agent auto-publishes to all 5 platforms",
+      "Post Now, or schedule on the content calendar — a background agent auto-publishes to all 6 platforms",
       "Team approver accounts and engagement analytics with AI recommendations; autopilot planning on higher tiers",
     ],
     tags: ["Next.js", "React 18", "TypeScript", "Supabase", "FastAPI", "Gemini AI", "Web Scraping"],
