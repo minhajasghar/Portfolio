@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://minhajasghar.vercel.app"),
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  verification: { google: "YxSAUEpbwaHs0odOftg_Dle5mc5oKKcEQEUbBjPawz8" },
   authors: [{ name: "Minhaj Asghar", url: "https://minhajasghar.vercel.app" }],
   title: "Minhaj Asghar — AI Engineer",
   description:
