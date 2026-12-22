@@ -57,25 +57,16 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: base }}
           >
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-vermilion">
-              <span className="h-[2px] w-8 rounded-full bg-vermilion" aria-hidden="true" />
-              The Thesis
-            </p>
-            <p className="mt-5 max-w-xl font-display text-2xl font-medium leading-snug text-ink md:text-[1.7rem]">
-              Most business work still waits for a human to start it. I build AI systems
-              that start it themselves — and finish it.
-            </p>
-
             {/*
               Editorial serif headline. leading-[1.12] + pb on the surname
               line give the "g" descender full room — no clipping.
             */}
-            <h1 className="mt-10 font-display text-6xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-7xl lg:text-8xl">
+            <h1 className="font-display text-7xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-8xl lg:text-[6.75rem]">
               Minhaj
               <span className="block pb-3 font-medium italic text-vermilion">Asghar</span>
             </h1>
 
-            <p className="mt-4 text-2xl font-bold tracking-tight text-pine md:text-3xl">
+            <p className="mt-6 text-3xl font-bold tracking-tight text-pine md:text-4xl">
               AI Engineer
             </p>
             <p className="mt-2 text-base font-medium text-cocoa md:text-lg">

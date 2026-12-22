@@ -50,11 +50,6 @@ export default function IntroOverlay() {
         skipping ? "intro-skip" : ""
       }`}
     >
-      <div className="intro-fade flex items-center justify-between px-6 pt-6 text-[11px] font-semibold uppercase tracking-[0.32em] text-cream/50 md:px-10 md:pt-8">
-        <span>Portfolio</span>
-        <span>Lahore, Pakistan</span>
-      </div>
-
       <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
         <h2 className="intro-name whitespace-nowrap font-display text-[clamp(2.7rem,11vw,6.75rem)] font-semibold leading-[1.08] tracking-tight">
           Minhaj <span className="font-medium italic text-vermilion">Asghar</span>
@@ -66,10 +61,6 @@ export default function IntroOverlay() {
           <div className="intro-progress h-full w-full origin-left rounded-full bg-vermilion" />
         </div>
       </div>
-
-      <p className="intro-fade pb-7 text-center text-[11px] font-medium uppercase tracking-[0.28em] text-cream/35">
-        Tap to skip
-      </p>
     </div>
   );
 }
