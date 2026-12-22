@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Download, MapPin } from "lucide-react";
 import { Github, Gmail, Linkedin, Whatsapp } from "./SocialIcons";
@@ -30,6 +31,59 @@ const socials = [
     hover: "hover:bg-[#ea4335] hover:text-white",
   },
 ];
+
+function CountUp({
+  end,
+  decimals = 0,
+  suffix = "",
+}: {
+  end: number;
+  decimals?: number;
+  suffix?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const reduceMotion = useReducedMotion();
+  const [display, setDisplay] = useState(() =>
+    reduceMotion ? end.toFixed(decimals) + suffix : (0).toFixed(decimals) + suffix,
+  );
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setDisplay(end.toFixed(decimals) + suffix);
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        const duration = 1200;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          setDisplay((end * eased).toFixed(decimals) + suffix);
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [end, decimals, suffix, reduceMotion]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {display}
+    </span>
+  );
+}
 
 export default function Hero() {
   // Stagger in as the intro curtain lifts (~1.5s); no delay for reduced motion.
@@ -70,7 +124,7 @@ export default function Hero() {
               AI Engineer
             </p>
             <p className="mt-2 text-base font-medium text-cocoa md:text-lg">
-              AI Engineer @ TNT Innovations · Full-Stack Developer
+              TNT Innovations · Full-Stack Developer
             </p>
 
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-cocoa md:text-xl">
@@ -147,17 +201,17 @@ export default function Hero() {
           className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-sand pt-8 md:mt-20 lg:grid-cols-4"
         >
           {[
-            { value: "10+", label: "Projects built" },
-            { value: "6", label: "Platforms Brandflux publishes to" },
-            { value: "4", label: "Platforms Chaty-Waty answers on" },
-            { value: "3.39", label: "CGPA · BS AI, final year" },
+            { end: 10, suffix: "+", decimals: 0, label: "Projects built" },
+            { end: 6, suffix: "", decimals: 0, label: "Platforms Brandflux publishes to" },
+            { end: 4, suffix: "", decimals: 0, label: "Platforms Chaty-Waty answers on" },
+            { end: 3.39, suffix: "", decimals: 2, label: "CGPA · BS AI, final year" },
           ].map((stat) => (
             <div key={stat.label} className="flex min-w-0 flex-col">
               <dt className="order-2 mt-1 text-sm font-medium leading-snug text-cocoa">
                 {stat.label}
               </dt>
               <dd className="order-1 font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl">
-                {stat.value}
+                <CountUp end={stat.end} decimals={stat.decimals} suffix={stat.suffix} />
               </dd>
             </div>
           ))}
