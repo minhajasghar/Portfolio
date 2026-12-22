@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, Download, MapPin } from "lucide-react";
 import { Github, Gmail, Linkedin, Whatsapp } from "./SocialIcons";
 
 const socials = [
@@ -33,7 +33,10 @@ const socials = [
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pb-36 pt-28 md:pb-32 md:pt-44">
+    <section
+      id="top"
+      className="relative flex min-h-svh flex-col justify-center overflow-hidden pb-20 pt-28 md:pb-24 md:pt-36"
+    >
       {/* soft warm glows on ivory */}
       <div
         className="pointer-events-none absolute -top-48 right-[-8%] h-[560px] w-[560px] rounded-full bg-mustard/30 blur-[150px]"
@@ -51,26 +54,34 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <p className="inline-flex items-center rounded-full border border-vermilion/35 bg-vermilion/10 px-4 py-1.5 text-sm font-semibold text-vermilion-dark">
-              AI Engineer @ TNT Innovations
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-vermilion">
+              <span className="h-[2px] w-8 rounded-full bg-vermilion" aria-hidden="true" />
+              The Thesis
+            </p>
+            <p className="mt-5 max-w-xl font-display text-2xl font-medium leading-snug text-ink md:text-[1.7rem]">
+              Most business work still waits for a human to start it. I build AI systems
+              that start it themselves — and finish it.
             </p>
 
             {/*
               Editorial serif headline. leading-[1.12] + pb on the surname
               line give the "g" descender full room — no clipping.
             */}
-            <h1 className="mt-8 font-display text-6xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-7xl lg:text-8xl">
+            <h1 className="mt-10 font-display text-6xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-7xl lg:text-8xl">
               Minhaj
               <span className="block pb-3 font-medium italic text-vermilion">Asghar</span>
             </h1>
 
-            <p className="mt-4 text-xl font-semibold text-pine md:text-2xl">
-              AI/ML Engineer &amp; Full-Stack Developer
+            <p className="mt-4 text-2xl font-bold tracking-tight text-pine md:text-3xl">
+              AI Engineer
+            </p>
+            <p className="mt-2 text-base font-medium text-cocoa md:text-lg">
+              AI Engineer @ TNT Innovations · Full-Stack Developer
             </p>
 
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-cocoa md:text-xl">
-              I build multi-agent AI systems, computer vision pipelines, and full-stack
-              products — from model to deployment.
+              Multi-agent systems, computer vision pipelines, and full-stack products —
+              built end to end, shipped live, and measured in production.
             </p>
 
             <p className="mt-5 flex items-center gap-1.5 text-[15px] font-medium text-cocoa">
@@ -133,6 +144,42 @@ export default function Hero() {
             </div>
           </motion.div>
         </div>
+
+        {/* honest proof strip — every figure checkable on this page */}
+        <motion.dl
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut", delay: 0.35 }}
+          className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-sand pt-8 md:mt-20 lg:grid-cols-4"
+        >
+          {[
+            { value: "10+", label: "Projects built" },
+            { value: "6", label: "Platforms Brandflux publishes to" },
+            { value: "4", label: "Platforms Chaty-Waty answers on" },
+            { value: "3.39", label: "CGPA · BS AI, final year" },
+          ].map((stat) => (
+            <div key={stat.label} className="flex min-w-0 flex-col">
+              <dt className="order-2 mt-1 text-sm font-medium leading-snug text-cocoa">
+                {stat.label}
+              </dt>
+              <dd className="order-1 font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </motion.dl>
+
+        <a
+          href="#about"
+          className="group mt-12 inline-flex items-center gap-2 text-sm font-semibold text-cocoa transition-colors hover:text-vermilion"
+        >
+          <ArrowDown
+            size={16}
+            className="animate-bounce text-vermilion"
+            aria-hidden="true"
+          />
+          Scroll — the work is below
+        </a>
       </div>
     </section>
   );
