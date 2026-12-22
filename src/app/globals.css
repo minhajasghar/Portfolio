@@ -61,3 +61,52 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+/* ---- Intro name slide (ink curtain) ----
+   Pure CSS lifecycle so the curtain lifts even without JS:
+   name reveals 0.15–1.05s, progress fills, panel lifts at 1.5s,
+   gone by ~2.2s. Tap-to-skip adds .intro-skip. */
+.intro-overlay {
+  animation: intro-lift 0.7s cubic-bezier(0.76, 0, 0.24, 1) 1.5s forwards;
+  will-change: transform;
+}
+.intro-overlay.intro-skip {
+  animation: none;
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+  transform: translateY(-100%);
+}
+@keyframes intro-lift {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+.intro-name {
+  clip-path: inset(0 100% -12% 0);
+  animation: intro-name-reveal 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+@keyframes intro-name-reveal {
+  to { clip-path: inset(0 0 -12% 0); }
+}
+.intro-role {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: intro-rise 0.6s ease-out 0.75s forwards;
+}
+.intro-fade {
+  opacity: 0;
+  animation: intro-fade-in 0.7s ease-out 0.35s forwards;
+}
+@keyframes intro-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-fade-in {
+  to { opacity: 1; }
+}
+.intro-progress {
+  transform: scaleX(0);
+  animation: intro-progress-fill 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+@keyframes intro-progress-fill {
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay { display: none; }
+}

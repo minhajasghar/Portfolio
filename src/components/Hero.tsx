@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Download, MapPin } from "lucide-react";
 import { Github, Gmail, Linkedin, Whatsapp } from "./SocialIcons";
 
@@ -32,6 +32,9 @@ const socials = [
 ];
 
 export default function Hero() {
+  // Stagger in as the intro curtain lifts (~1.5s); no delay for reduced motion.
+  const reduceMotion = useReducedMotion();
+  const base = reduceMotion ? 0 : 1.55;
   return (
     <section
       id="top"
@@ -52,7 +55,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+            transition={{ duration: 0.7, ease: "easeOut", delay: base }}
           >
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-vermilion">
               <span className="h-[2px] w-8 rounded-full bg-vermilion" aria-hidden="true" />
@@ -126,7 +129,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: base + 0.15 }}
             className="relative mx-auto w-full max-w-[400px] lg:justify-self-end"
           >
             {/* warm offset frame behind the clean photo — nothing on the picture */}
@@ -149,7 +152,7 @@ export default function Hero() {
         <motion.dl
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut", delay: 0.35 }}
+          transition={{ duration: 0.7, ease: "easeOut", delay: base + 0.3 }}
           className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-sand pt-8 md:mt-20 lg:grid-cols-4"
         >
           {[

@@ -1,3 +1,4 @@
+import IntroOverlay from "@/components/IntroOverlay";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
@@ -14,6 +15,7 @@ import AIAssistant from "@/components/AIAssistant";
 export default function Home() {
   return (
     <main className="min-h-screen bg-ivory text-ink">
+      <IntroOverlay />
       <Navbar />
       <Hero />
       <Marquee />
