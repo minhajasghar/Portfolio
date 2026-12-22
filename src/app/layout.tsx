@@ -15,11 +15,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   verification: { google: "YxSAUEpbwaHs0odOftg_Dle5mc5oKKcEQEUbBjPawz8" },
   authors: [{ name: "Minhaj Asghar", url: "https://minhajasghar.vercel.app" }],
-  title: "Minhaj Asghar — AI Engineer",
+  title: "Minhaj Asghar — AI Engineer in Lahore, Pakistan",
   description:
-    "Minhaj Asghar is an AI Engineer at TNT Innovations and an AI/ML Engineer & Full-Stack Developer building multi-agent AI systems, computer vision pipelines, and full-stack products — from model to deployment.",
+    "Minhaj Asghar is an AI Engineer in Lahore, Pakistan, at TNT Innovations — building multi-agent AI systems, computer vision pipelines, and full-stack products, from model to deployment.",
   keywords: [
     "Minhaj Asghar",
+    "minhajasgharr",
+    "AI Engineer Lahore",
+    "AI Engineer Pakistan",
     "AI Engineer",
     "Computer Vision",
     "Multi-Agent Systems",
@@ -37,16 +40,18 @@ export const metadata: Metadata = {
     url: "https://minhajasghar.vercel.app",
     siteName: "Minhaj Asghar",
     locale: "en_US",
-    title: "Minhaj Asghar — AI Engineer",
+    title: "Minhaj Asghar — AI Engineer in Lahore, Pakistan",
     description:
-      "AI/ML Engineer & Full-Stack Developer building multi-agent AI systems, computer vision pipelines, and full-stack products — from model to deployment.",
-    type: "website",
+      "Minhaj Asghar, AI Engineer in Lahore, Pakistan — multi-agent AI systems, computer vision pipelines, and full-stack products, from model to deployment.",
+    type: "profile",
+    images: [{ url: "/me.jpeg", alt: "Minhaj Asghar — AI Engineer" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Minhaj Asghar — AI Engineer",
+    title: "Minhaj Asghar — AI Engineer in Lahore, Pakistan",
     description:
-      "AI/ML Engineer & Full-Stack Developer building multi-agent AI systems, computer vision pipelines, and full-stack products.",
+      "Minhaj Asghar, AI Engineer in Lahore, Pakistan — multi-agent AI systems, computer vision pipelines, and full-stack products.",
+    images: ["/me.jpeg"],
   },
 };
 
@@ -58,6 +63,8 @@ const personJsonLd = {
   mainEntity: {
     "@type": "Person",
     name: "Minhaj Asghar",
+    alternateName: "minhajasgharr",
+    image: "https://minhajasghar.vercel.app/me.jpeg",
     jobTitle: "AI Engineer",
     worksFor: { "@type": "Organization", name: "TNT Innovations" },
     address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
@@ -66,6 +73,7 @@ const personJsonLd = {
     sameAs: [
       "https://github.com/minhajasghar",
       "https://www.linkedin.com/in/minhajasghar",
+      "https://www.instagram.com/minhajasgharr/",
     ],
     knowsAbout: ["Artificial Intelligence", "Computer Vision", "Multi-Agent Systems", "Full-Stack Development"],
   },
