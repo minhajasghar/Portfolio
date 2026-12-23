@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Download, MapPin } from "lucide-react";
 import { Github, Gmail, Linkedin, Whatsapp } from "./SocialIcons";
+import CountUp from "./CountUp";
 
 const socials = [
   {
@@ -31,59 +31,6 @@ const socials = [
     hover: "hover:bg-[#ea4335] hover:text-white",
   },
 ];
-
-function CountUp({
-  end,
-  decimals = 0,
-  suffix = "",
-}: {
-  end: number;
-  decimals?: number;
-  suffix?: string;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(() =>
-    reduceMotion ? end.toFixed(decimals) + suffix : (0).toFixed(decimals) + suffix,
-  );
-
-  useEffect(() => {
-    if (reduceMotion) {
-      setDisplay(end.toFixed(decimals) + suffix);
-      return;
-    }
-    const el = ref.current;
-    if (!el) return;
-    let raf = 0;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0].isIntersecting) return;
-        observer.disconnect();
-        const duration = 1200;
-        const start = performance.now();
-        const tick = (now: number) => {
-          const t = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - t, 3);
-          setDisplay((end * eased).toFixed(decimals) + suffix);
-          if (t < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [end, decimals, suffix, reduceMotion]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {display}
-    </span>
-  );
-}
 
 export default function Hero() {
   // Stagger in as the intro curtain lifts (~1.5s); no delay for reduced motion.
